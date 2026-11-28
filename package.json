@@ -30,6 +30,8 @@
     "db:verify": "tsx --conditions=react-server scripts/db-verify.ts",
     "db:fixtures": "tsx --conditions=react-server scripts/db-fixtures.ts",
     "storage:init": "tsx --conditions=react-server scripts/storage-init.ts",
+    "cloud:config": "node scripts/cloud-config.mjs",
+    "cloud:accounts": "tsx --conditions=react-server scripts/cloud-accounts.ts",
     "contract:check": "tsx scripts/contracts.ts --check",
     "contract:write": "tsx scripts/contracts.ts --write",
     "design:check": "node scripts/design-tokens.mjs --check",
