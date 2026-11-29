@@ -10,10 +10,10 @@ This file is for the next working session. Pick up at "Steps left".
 - **Vercel project created:** `parceltrack-lite` in team "zikri809's projects" (`team_ja6PFBnhuyf66w0WFZA21APg`), project id `prj_ZPrTRcKxFFKgCCPTMaWNYED9TOX2`, framework Next.js, function region `sin1`, Node 24.x. No deployment and no environment variables yet.
   - The project is **not Git-connected**: the Vercel account sees only the `Zikri809` GitHub namespace, not `Naszrul-NZL/ParcelTrack-Lite`. Deploy from a checkout with the Vercel CLI, or ask Naszrul to install the Vercel GitHub app on the repository and link it.
   - Vercel Authentication is on with the default `all_except_custom_domains`. After the first deploy, check that `https://parceltrack-lite.vercel.app` opens without a Vercel login, because public tracking must be public. If it doesn't, the owner decides whether to change Deployment Protection.
-- **Cloud profile scripts** (branch `chore/cloud-deploy`, committed locally, not pushed or reviewed):
+- **Cloud profile scripts** (branch `chore/cloud-deploy`, in review):
   - `npm run cloud:config`: reads `.local/cloud/input.env`, generates role passwords, application keys and a demo password into `.local/cloud/credentials.json` (kept across runs), and writes `.local/cloud/operator.env` (CLI only) and `.local/cloud/vercel.env` (web only). Prints no secrets.
   - `PTL_PROFILE=cloud` makes `scripts/env.ts` load only `.local/cloud/operator.env`, never `.env.local`.
-  - `npm run cloud:accounts`: creates synthetic demo accounts `admin`, `seller.a`, `seller.b`, `rider.a`, `rider.b` (active, no forced password change, because the change-password screen in #52 doesn't exist yet). The shared password is in `.local/cloud/demo-accounts.txt`.
+  - `npm run cloud:accounts`: creates synthetic demo accounts `admin`, `seller.a`, `seller.b`, `rider.a`, `rider.b` (active, no forced password change, so the demo can sign in directly). The shared password is in `.local/cloud/demo-accounts.txt`.
   - **None of these has been run against a real Supabase project yet.**
 - **Input template:** `.local/cloud/input.env` exists (git-ignored) with comments saying where each value comes from. `APP_ORIGIN` is pre-filled as `https://parceltrack-lite.vercel.app`.
 
@@ -37,7 +37,7 @@ npm run cloud:config
 $env:PTL_PROFILE='cloud'; npm run db:bootstrap; if ($?) { npm run db:migrate }; if ($?) { npm run db:migrate }; if ($?) { npm run db:verify }; if ($?) { npm run storage:init }; if ($?) { npm run cloud:accounts }
 ```
 
-Expected: roles bootstrapped, migrations 0001–0010 applied (the second run changes nothing), verification passes, a private `delivery-proofs` bucket exists, and the demo accounts are present.
+Expected: roles bootstrapped, migrations 0001–0013 applied (the second run changes nothing), verification passes, a private `delivery-proofs` bucket exists, and the demo accounts are present.
 
 Watch for:
 - **`db:bootstrap` on hosted Supabase.** It was written for the non-superuser `postgres` role (it grants itself `migration_owner` with `SET`), but it has only run locally. If a statement needs a true superuser, fix the script, not the permissions.
@@ -55,13 +55,13 @@ Watch for:
 
 - [ ] `/api/v1/health` responds, and `/` and `/track` load over HTTPS without a Vercel login.
 - [ ] `seller.a` signs in, registers a parcel and finds it with search; the session cookie is `__Host-ptl_session`, `Secure`, `HttpOnly`.
-- [ ] `admin` assigns it to `rider.a`; `rider.a` starts delivery.
+- [ ] `admin` assigns it to `rider.a`; `rider.a` starts delivery and completes it with a photo.
 - [ ] An anonymous visitor tracks the parcel on `/track` and sees status and time only.
 - [ ] 31 rapid lookups from one device give 429, which shows the Vercel client address is used.
 - [ ] Record the URL, date and commit in `docs/implementation-status.md`, and fill in S-02 and S-03 in `docs/security-tests.md`.
 
 ## Known limits that are fine for the demo
 
-- Delivered/Failed with a photo and the M1 account screens are still missing ([#53](https://github.com/Naszrul-NZL/ParcelTrack-Lite/issues/53), [#52](https://github.com/Naszrul-NZL/ParcelTrack-Lite/issues/52)). The deployment just picks them up on the next deploy.
+- The off-database account journal (D-16) is off in the cloud: `ACCOUNT_JOURNAL_PATH` is unset because Vercel functions have no durable disk.
 - No auto-deploy on push until the repository is Git-connected.
 - Backups, restore drills and cloud monitoring are out of scope for the rubric.
