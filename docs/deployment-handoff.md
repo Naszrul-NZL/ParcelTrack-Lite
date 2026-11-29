@@ -1,6 +1,6 @@
 # Cloud deployment handoff (Supabase Cloud + Vercel)
 
-Status on 28 November 2026: **not deployed yet**. Tracking issue: [#54](https://github.com/Naszrul-NZL/ParcelTrack-Lite/issues/54). Rubric criterion 1b: local-only loses 5 marks for every member.
+Status on 29 November 2026: **deployed** at https://parceltrack-lite.vercel.app from a team laptop. Public pages, lookup, rate limit and origin check passed; signed-in flows are not yet recorded. The setup steps below are kept for rebuilding. Tracking issue: [#54](https://github.com/Naszrul-NZL/ParcelTrack-Lite/issues/54). Rubric criterion 1b: local-only loses 5 marks for every member.
 
 This file is for the next working session. Pick up at "Steps left".
 
@@ -60,8 +60,25 @@ Watch for:
 - [ ] 31 rapid lookups from one device give 429, which shows the Vercel client address is used.
 - [ ] Record the URL, date and commit in `docs/implementation-status.md`, and fill in S-02 and S-03 in `docs/security-tests.md`.
 
+## Continuous deployment
+
+The `deploy-production` job in `.github/workflows/ci.yml` runs on every push to `main`, only after all other checks pass. It migrates the cloud database, deploys to Vercel and smoke tests the public pages. Until both secrets exist it deploys nothing and shows a warning.
+
+Setup, by the repository owner:
+
+1. Settings → Environments → `production`: allow deployments from `main` only.
+2. Add two **environment** secrets there:
+   - `VERCEL_TOKEN`: created in Vercel → Account Settings → Tokens, scoped to the team that owns the project.
+   - `MIGRATION_DATABASE_URL`: the value in `.local/cloud/operator.env` on the machine that provisioned the database. Share it through a password manager.
+
+Rules:
+
+- A migration runs before the new code is live, so it must also work with the previous release.
+- The pipeline does not run `db:bootstrap`, `db:verify` or `storage:init`. Run them by hand when roles, grants or buckets change.
+- Roll back the app with `npx vercel@latest rollback`. This does not undo a migration.
+- Pull requests get no preview deployment.
+
 ## Known limits that are fine for the demo
 
 - The off-database account journal (D-16) is off in the cloud: `ACCOUNT_JOURNAL_PATH` is unset because Vercel functions have no durable disk.
-- No auto-deploy on push until the repository is Git-connected.
 - Backups, restore drills and cloud monitoring are out of scope for the rubric.
