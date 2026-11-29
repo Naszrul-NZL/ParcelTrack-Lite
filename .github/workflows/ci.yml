@@ -150,3 +150,49 @@ jobs:
         run: npm run security:local
       - if: always()
         run: npm run local:down
+  deploy:
+    name: deploy-production
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [secret-scan, server-lint-type, server-unit, ci-contract, dependency-audit, app-check, server-integration]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://parceltrack-lite.vercel.app
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    env:
+      VERCEL_ORG_ID: team_ja6PFBnhuyf66w0WFZA21APg
+      VERCEL_PROJECT_ID: prj_ZPrTRcKxFFKgCCPTMaWNYED9TOX2
+      HAS_SECRETS: ${{ secrets.VERCEL_TOKEN != '' && secrets.MIGRATION_DATABASE_URL != '' }}
+    steps:
+      - name: Report missing deployment secrets
+        if: env.HAS_SECRETS != 'true'
+        run: echo "::warning::Not deployed. Add VERCEL_TOKEN and MIGRATION_DATABASE_URL to the production environment (docs/deployment-handoff.md)."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        if: env.HAS_SECRETS == 'true'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        if: env.HAS_SECRETS == 'true'
+        with:
+          node-version: '24.14.0'
+          cache: npm
+      - run: npm ci
+        if: env.HAS_SECRETS == 'true'
+      # Migrations run before the new code goes live, so each one must also work with the previous release.
+      - name: Migrate the cloud database
+        if: env.HAS_SECRETS == 'true'
+        run: npm run db:migrate
+        env:
+          MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+      - name: Deploy to Vercel
+        if: env.HAS_SECRETS == 'true'
+        run: npx --yes vercel@68.0.0 deploy --prod --yes --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Smoke test the live site
+        if: env.HAS_SECRETS == 'true'
+        run: |
+          for path in /api/v1/health / /track /login; do
+            curl --fail --silent --show-error --retry 5 --retry-all-errors --output /dev/null "https://parceltrack-lite.vercel.app$path"
+          done
