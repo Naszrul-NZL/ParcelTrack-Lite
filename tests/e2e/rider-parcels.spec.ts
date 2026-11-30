@@ -172,6 +172,7 @@ test('M3-PH3-TC14 Rider records Delivered with proof on a phone and rejects host
 
   const delivered = page.waitForResponse(response => response.url().endsWith('/status') && response.request().method() === 'POST');
   await page.getByRole('button', { name: 'Save outcome' }).click();
+  await page.getByRole('button', { name: 'Confirm outcome' }).click();
   expect((await delivered).status()).toBe(200);
   await expect(page.getByRole('heading', { name: 'Record the outcome' })).toHaveCount(0);
   await expect(page.getByRole('article', { name: 'parcel docket ' + trackingNumber })).toContainText('Delivered');

@@ -89,8 +89,9 @@ export const parcelListQuerySchema = z.strictObject({
   sort: z.enum(PARCEL_SORTS).default('createdAt'),
 });
 export type ParcelListQuery = z.infer<typeof parcelListQuerySchema>;
+export const sellerParcelSummarySchema = parcelSummarySchema.extend({recipientName: z.string().nullable()});
 export const parcelListSchema = z.strictObject({
-  items: z.array(parcelSummarySchema), page: z.number().int().positive(),
+  items: z.array(sellerParcelSummarySchema), page: z.number().int().positive(),
   pageSize: z.number().int().min(1).max(100), total: z.number().int().nonnegative(),
 });
 export type ParcelList = z.infer<typeof parcelListSchema>;

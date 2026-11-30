@@ -117,8 +117,10 @@ export function RiderParcelListPage({ loadParcels, startDelivery, riderName }: P
                 <div className="grid min-w-0 justify-items-start">
                   <ParcelStatusBadge status={parcel.currentStatus} />
                   <Link href={`/parcels/${parcel.id}`} className="inline-flex min-h-11 max-w-full items-center rounded-sm font-mono text-sm underline">
-                    <span className="[overflow-wrap:anywhere]">{parcel.trackingNumber}</span>
+                    <span className="break-all">{parcel.trackingNumber}</span>
                   </Link>
+                  <p className="text-sm font-semibold [overflow-wrap:anywhere]">{parcel.recipientName ?? 'Recipient removed'}</p>
+                  {parcel.recipientAddress && <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">{parcel.recipientAddress}</p>}
                 </div>
                 {parcel.currentStatus === 'ASSIGNED' && (
                   <Button

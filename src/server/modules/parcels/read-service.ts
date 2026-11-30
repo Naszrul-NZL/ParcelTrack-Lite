@@ -23,7 +23,7 @@ export async function listSellerParcels(client: PoolClient, sellerId: string, qu
   const nameContains = q === undefined ? null : '%' + escapeLike(q) + '%';
   const { rows: [result] } = await client.query<{ items: ParcelSummary[]; total: string }>(`
     WITH own AS (
-      SELECT id, tracking_number, current_status, weight_kg, created_at, version,
+      SELECT id, tracking_number, current_status, weight_kg, created_at, version, recipient_name,
         CASE WHEN $7::text = 'currentStatus' THEN
           array_position(ARRAY['REGISTERED','ASSIGNED','OUT_FOR_DELIVERY','DELIVERED','FAILED'], current_status)
         END AS status_rank
@@ -37,7 +37,7 @@ export async function listSellerParcels(client: PoolClient, sellerId: string, qu
     SELECT (SELECT count(*) FROM own)::text AS total,
       COALESCE(jsonb_agg(jsonb_build_object(
         'id', id::text, 'trackingNumber', tracking_number, 'currentStatus', current_status,
-        'weightKg', weight_kg::text, 'createdAt', created_at, 'version', version
+        'weightKg', weight_kg::text, 'createdAt', created_at, 'version', version, 'recipientName', recipient_name
       ) ORDER BY status_rank, created_at DESC, id DESC), '[]'::jsonb) AS items
     FROM selected
   `, [sellerId, pageSize, (page - 1) * pageSize, status ?? null, tokenPrefix, nameContains, sort]);

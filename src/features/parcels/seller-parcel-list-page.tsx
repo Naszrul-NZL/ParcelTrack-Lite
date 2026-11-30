@@ -68,7 +68,7 @@ function SellerParcelList() {
       <Link href="/seller/parcels/new" className={buttonVariants({ className: 'min-h-11' })}>New parcel</Link>
     </div>
 
-    <div role="search" aria-label="Find parcels" className="mb-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
+    <div role="search" aria-label="Find parcels" className="mb-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] items-start">
       <div className="grid min-w-0 gap-2">
         <Label htmlFor="seller-parcel-search">Search</Label>
         <Input id="seller-parcel-search" type="search" value={text} onChange={event => setText(event.target.value)} autoComplete="off" spellCheck={false}
@@ -115,7 +115,10 @@ function SellerParcelList() {
       <ul className="seller-parcel-records" aria-label="Parcel records">
         {list.items.map(parcel => <li key={parcel.id}>
           <Link className="seller-parcel-record" href={'/parcels/' + parcel.id}>
-            <span className="parcel-reference">{parcel.trackingNumber}</span>
+            <span className="grid min-w-0">
+              <span className="parcel-reference">{parcel.trackingNumber}</span>
+              <span className="text-sm [overflow-wrap:anywhere]">{parcel.recipientName ?? 'Recipient removed'}</span>
+            </span>
             <span className="parcel-record-status">{PARCEL_PRESENTATION[parcel.currentStatus].label}</span>
             <time className="parcel-record-time" dateTime={parcel.createdAt}>{formatParcelTime(parcel.createdAt)}</time>
           </Link>

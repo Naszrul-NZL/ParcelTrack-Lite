@@ -63,6 +63,7 @@ it('TC06/TC11/TC14/TC15 scopes and paginates Rider summaries and seeds idempoten
       id: first[1].parcelId, trackingNumber: first[1].trackingNumber,
       currentStatus: 'ASSIGNED', weightKg: '1.250', version,
       createdAt: '2026-01-01T00:00:00.000Z',
+      recipientName: expect.any(String), recipientAddress: expect.any(String),
     });
     expect(await (await get(riderA, '?page=2&pageSize=1')).json()).toMatchObject({ items: [{ id: first[0].parcelId }] });
     expect(await (await get(riderA, '?page=3&pageSize=1')).json()).toMatchObject({ items: [], total: 2 });

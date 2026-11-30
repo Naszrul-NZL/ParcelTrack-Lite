@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import Link from 'next/link';
+import { Fragment, useEffect, useState, type ReactNode } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { AUDIT_TYPES } from '@/shared/constants';
@@ -21,9 +22,32 @@ const DETAIL_LABEL: Record<string, string> = {
   scope: 'Scope', reason: 'Reason', usernameLength: 'Username length', retryAfter: 'Retry after (s)', role: 'Role', isActive: 'Active',
   oldStatus: 'From', newStatus: 'To', status: 'Status', oldRiderId: 'Old Rider', newRiderId: 'New Rider', mediaType: 'Type', sizeBytes: 'Size (bytes)',
 };
-const detailText = (details: AuditEvent['details']) => Object.entries(details)
+const RIDER_KEYS = new Set(['oldRiderId', 'newRiderId']);
+const detailText = (details: AuditEvent['details'], name: (id: string) => string) => Object.entries(details)
   .filter(([key]) => key in DETAIL_LABEL)
-  .map(([key, value]) => `${DETAIL_LABEL[key]}: ${String(value)}`).join(' · ');
+  .map(([key, value]) => `${DETAIL_LABEL[key]}: ${RIDER_KEYS.has(key) ? name(String(value)) : String(value)}`).join(' · ');
+
+function summary(event: AuditEvent, name: (id: string) => string) {
+  const parts: ReactNode[] = [
+    event.actorId && `By ${name(event.actorId)}`,
+    event.targetUserId && `On ${name(event.targetUserId)}`,
+    event.parcelId && <Link className="underline" href={'/parcels/' + event.parcelId}>Parcel #{event.parcelId}</Link>,
+  ].filter(Boolean);
+  if (!parts.length) parts.push('No account recorded');
+  const details = detailText(event.details, name);
+  if (details) parts.push(details);
+  return parts.map((part, index) => <Fragment key={index}>{index > 0 && ' · '}{part}</Fragment>);
+}
+
+/** Audit rows carry only account ids. If this lookup fails the ids are shown, so activity still loads. */
+async function accountNames(api: AdminUsersApi, signal: AbortSignal) {
+  const names = new Map<string, string>();
+  for (let page = 1; ; page += 1) {
+    const data = await api.listUsers({ page }, signal);
+    for (const user of data.items) names.set(user.id, user.displayName);
+    if (!data.items.length || page * data.pageSize >= data.total) return names;
+  }
+}
 
 type Loaded = { key: string; data?: AuditList; error?: unknown };
 
@@ -34,6 +58,15 @@ export function AdminAuditPanel({ api }: { api: AdminUsersApi }) {
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<Loaded>();
   const key = JSON.stringify(filters) + '#' + attempt;
+  const [names, setNames] = useState(new Map<string, string>());
+  const name = (id: string) => names.get(id) ?? `account ${id}`;
+
+  useEffect(() => {
+    if (!open) return;
+    const controller = new AbortController();
+    void accountNames(api, controller.signal).then(found => { if (!controller.signal.aborted) setNames(found); }, () => {});
+    return () => controller.abort();
+  }, [api, open, attempt]);
 
   useEffect(() => {
     if (!open) return;
@@ -78,8 +111,7 @@ export function AdminAuditPanel({ api }: { api: AdminUsersApi }) {
           <div className="min-w-0">
             <p className="text-sm font-semibold">{EVENT_LABEL[event.eventType]}{event.outcome === 'FAILURE' && <span className="ml-2 rounded-sm border border-destructive px-1.5 py-0.5 text-xs font-medium text-destructive">Failed</span>}</p>
             <p className="mt-1 text-xs text-muted-foreground [overflow-wrap:anywhere]">
-              {[event.actorId && `By account ${event.actorId}`, event.targetUserId && `On account ${event.targetUserId}`, event.parcelId && `Parcel ${event.parcelId}`].filter(Boolean).join(' · ') || 'No account recorded'}
-              {detailText(event.details) && <> · {detailText(event.details)}</>}
+              {summary(event, name)}
             </p>
           </div>
         </li>)}

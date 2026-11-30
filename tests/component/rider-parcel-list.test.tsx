@@ -8,6 +8,7 @@ import type { RiderList } from '@/features/delivery/rider-contract';
 const parcel: RiderList['items'][number] = {
   id: '1', trackingNumber: 'PTL-' + 'A'.repeat(32), createdAt: '2026-01-01T00:00:00.000Z',
   currentStatus: 'ASSIGNED', version: 2, weightKg: '1.250',
+  recipientName: 'Synthetic Recipient', recipientAddress: 'Synthetic address',
 };
 const assigned: RiderList = { items: [parcel], page: 1, pageSize: 20, total: 1 };
 const outForDelivery = {
@@ -22,6 +23,8 @@ it('TC08 exposes only Start delivery and refreshes the list after one successful
   render(<RiderParcelListPage loadParcels={load} startDelivery={start} />);
   expect(screen.getByText(/loading parcels/i)).toBeInTheDocument();
   expect(await screen.findByRole('link', { name: parcel.trackingNumber })).toHaveAttribute('href', '/parcels/1');
+  expect(screen.getByText('Synthetic Recipient')).toBeInTheDocument();
+  expect(screen.getByText('Synthetic address')).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: /start delivery/i }));
   expect(screen.getByRole('button', { name: /starting delivery/i })).toBeDisabled();
   expect(start).toHaveBeenCalledWith('1', 2);

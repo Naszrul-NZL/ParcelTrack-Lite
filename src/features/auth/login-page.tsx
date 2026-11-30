@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -96,7 +95,6 @@ export function LoginPage({ initialWorkspace, notice }: { initialWorkspace: Work
     <section className="workspace-preview" aria-labelledby="workspace-title">
       <fieldset className="workspace-switch"><legend id="workspace-legend">Explore a workspace</legend><RadioGroup className="flex gap-2" aria-labelledby="workspace-legend" name="workspace-preview" value={workspace} onValueChange={value => setWorkspace(value as Workspace)}>{(Object.keys(workspaces) as Workspace[]).map(key => <Label className="workspace-option" key={key} htmlFor={'workspace-' + key}><RadioGroupItem id={'workspace-' + key} value={key} /><span>{workspaces[key].name}</span></Label>)}</RadioGroup></fieldset>
       <div className="workspace-preview-content" aria-live="polite"><h2 id="workspace-title">{selected.title}</h2><p>{selected.description}</p><ul>{selected.tasks.map(task => <li key={task}>{task}</li>)}</ul></div>
-      <div className="workspace-preview-foot"><Badge variant="outline" className="sample-marker text-xs font-normal">Workspace preview</Badge><p>This preview shows the tasks each workspace will support.</p></div>
     </section>
   </Card>;
 }

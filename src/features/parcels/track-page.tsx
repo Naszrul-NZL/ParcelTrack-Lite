@@ -110,7 +110,7 @@ export function TrackPage({ initialSample = '', fetcher = (...args) => fetch(...
       <div className="tracking-copy">
         <h1 className="section-label">Track a parcel</h1>
         <div className="tracking-status" aria-live="polite">
-          <h2>{presentation?.label ?? 'Every handoff.\nOne clear story.'}</h2>
+          <h2 className={presentation ? undefined : 'tracking-idle'}>{presentation?.label ?? 'Every handoff.\nOne clear story.'}</h2>
           <p className="lead">{presentation?.description ?? 'Follow the recorded journey, from registration to the final delivery update.'}</p>
           {latest && <p className="last-update">Last recorded update <time dateTime={latest.changedAt}>{formatParcelTime(latest.changedAt)}</time>{parcel?.sample ? ' (sample)' : ''}</p>}
         </div>
@@ -136,7 +136,7 @@ export function TrackPage({ initialSample = '', fetcher = (...args) => fetch(...
                     : <div className="empty-paper"><span className="section-label">A delivery, step by step</span><h2>Your parcel’s story starts here.</h2><p>Enter a tracking number, or choose a sample below to see how recorded handoffs appear.</p><ol className="empty-steps"><li>Registered</li><li>Assigned</li><li>Out for delivery</li><li>Final outcome</li></ol></div>}
       </section>
     </div>
-    <section className="sample-picker" aria-labelledby="samples-title"><div><h2 id="samples-title">Take a sample journey.</h2><p>Synthetic parcels in five stages. Choosing one never sends a lookup.</p></div><div className="sample-list">{sampleParcels.map(item => <Button variant="ghost" className="sample-choice h-auto min-h-16 w-full justify-between rounded-none border-0 border-b px-2 py-3 text-left font-normal" key={item.number} type="button" disabled={loading} aria-pressed={parcel?.sample === true && parcel.number === item.number} onClick={() => showSample(item.number)}><span className="sample-number">{item.number}</span><ParcelStatusBadge status={item.status} /></Button>)}</div></section>
+    <section className="sample-picker" aria-labelledby="samples-title"><div><h2 id="samples-title">Take a sample journey.</h2><p>Example parcels in five stages. Choosing one never sends a lookup.</p></div><div className="sample-list">{sampleParcels.map(item => <Button variant="ghost" className="sample-choice h-auto min-h-16 w-full justify-between rounded-none border-0 border-b px-2 py-3 text-left font-normal" key={item.number} type="button" disabled={loading} aria-pressed={parcel?.sample === true && parcel.number === item.number} onClick={() => showSample(item.number)}><span className="sample-number">{item.number}</span><ParcelStatusBadge status={item.status} /></Button>)}</div></section>
   </>;
 }
 
