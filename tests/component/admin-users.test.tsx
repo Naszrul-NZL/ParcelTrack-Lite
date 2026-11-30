@@ -289,7 +289,7 @@ describe('M1-PH3-TC13 audit panel (A20)', () => {
     await actor.click(screen.getByRole('button', { name: 'Show activity' }));
     const list = await screen.findByRole('list', { name: 'Recent activity' });
     expect(within(list).getByText('Account created')).toBeInTheDocument();
-    expect(within(list).getByText(/By account 1 · On account 3 · Role: RIDER/)).toBeInTheDocument();
+    expect(await within(list).findByText(/By ADMIN · On RIDER.A · Role: RIDER/)).toBeInTheDocument();
     expect(within(list).getByText('Sign-in failed')).toBeInTheDocument();
     expect(within(list).getByText('Failed')).toBeInTheDocument();
     expect(within(list).getByText(/Reason: bad_password/)).toBeInTheDocument();

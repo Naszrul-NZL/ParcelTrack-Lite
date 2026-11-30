@@ -13,6 +13,7 @@ const seller = { id: '7', username: 'seller.a', displayName: 'Seller A', role: '
 const other = { ...seller, id: '8', username: 'seller.b', displayName: 'Seller B' };
 const number = 'PTL-' + 'A7'.repeat(16);
 const summary = { id: '12', trackingNumber: number, currentStatus: 'REGISTERED', weightKg: '1.250', createdAt: '2026-01-01T00:00:00.000Z', version: 1 };
+const listed = { ...summary, recipientName: 'Synthetic Recipient' };
 const detail = {
   ...summary, recipient: { name: '<script>parcel note</script>', phone: '+60123456789', address: 'Synthetic address' },
   assignedRider: null, history: [{ status: summary.currentStatus, changedAt: summary.createdAt }],
@@ -31,7 +32,7 @@ function authenticated(serve: typeof fetch) {
     return serve(path, init);
   });
 }
-const responsePage = (page: number, items: (typeof summary)[], total: number) =>
+const responsePage = (page: number, items: (typeof listed)[], total: number) =>
   Response.json({ page, pageSize: 20, total, items });
 
 it('shows local and server field errors, sends once while pending, and keeps the request ID on retry', async () => {
@@ -99,8 +100,8 @@ it('loads and retries the parcel list, pages it, and clears old records on ident
     if (String(path).endsWith('/auth/login')) return Response.json({ ...other, csrfToken: 'other-csrf' });
     requests++;
     if (requests === 1) return new Promise(resolve => { finish = resolve; });
-    if (requests === 2) return responsePage(1, [summary], 21);
-    if (requests === 3) return responsePage(2, [{ ...summary, id: '13' }], 21);
+    if (requests === 2) return responsePage(1, [listed], 21);
+    if (requests === 3) return responsePage(2, [{ ...listed, id: '13' }], 21);
     return responsePage(1, [], 0);
   });
   render(<SessionProvider fetcher={fetcher}><SellerParcelListPage /><Probe /></SessionProvider>);

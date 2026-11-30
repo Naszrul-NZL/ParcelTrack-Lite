@@ -10,8 +10,13 @@ export const riderListQuerySchema = z.strictObject({
   pageSize: positiveInteger.pipe(z.number().max(100)).default(20),
 });
 
+export const riderParcelSummarySchema = parcelSummarySchema.extend({
+  recipientName: z.string().nullable(),
+  recipientAddress: z.string().nullable(),
+});
+
 export const riderListSchema = z.strictObject({
-  items: z.array(parcelSummarySchema),
+  items: z.array(riderParcelSummarySchema),
   page: z.number().int().positive(),
   pageSize: z.number().int().min(1).max(100),
   total: z.number().int().nonnegative(),

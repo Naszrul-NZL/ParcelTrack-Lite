@@ -60,9 +60,10 @@ function ParcelDetail({ parcelId, slots }: { parcelId: string; slots: ParcelDeta
       <AlertTitle>Couldn’t load this parcel.</AlertTitle>
       <Button type="button" variant="outline" className="mt-2 min-h-11" onClick={retry}>Try again</Button>
     </Alert>}
-    {parcel && <div className="parcel-detail-layout">
+    {parcel && <div className={showsRiderActions(parcel, principal) ? 'parcel-detail-layout rider-first' : 'parcel-detail-layout'}>
       <ParcelDocket trackingNumber={parcel.trackingNumber} status={parcel.currentStatus} history={parcel.history} />
       <div className="grid content-start gap-6">
+        {RiderActionPanel && showsRiderActions(parcel, principal) && <RiderActionPanel parcel={parcel} onChanged={retry} />}
         <section aria-labelledby="parcel-delivery-title" className="parcel-detail-record">
           <h2 id="parcel-delivery-title">Delivery details</h2>
           {parcel.anonymized && <p className="section-label" role="note">Recipient details were removed under the 12-month retention rule. The status history is kept.</p>}
@@ -74,7 +75,6 @@ function ParcelDetail({ parcelId, slots }: { parcelId: string; slots: ParcelDeta
             <div><dt>Assigned rider</dt><dd>{parcel.assignedRider?.displayName ?? 'Unassigned'}{parcel.assignedRider && !parcel.assignedRider.isActive ? ' (inactive)' : ''}</dd></div>
           </dl>
         </section>
-        {RiderActionPanel && showsRiderActions(parcel, principal) && <RiderActionPanel parcel={parcel} onChanged={retry} />}
         {ProofViewer && showsProof(parcel) && <ProofViewer parcel={parcel} onChanged={retry} />}
       </div>
     </div>}

@@ -223,7 +223,7 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
                   <ParcelStatusBadge status={parcel.currentStatus} />
                   {attention && <span className="rounded-sm bg-journey-current px-2 py-1 text-xs font-semibold text-journey-current-foreground">Needs reassignment</span>}
                 </div>
-                <Link href={`/parcels/${parcel.id}`} className="inline-flex min-h-11 max-w-full items-center rounded-sm font-mono text-sm underline"><span className="[overflow-wrap:anywhere]">{parcel.trackingNumber}</span></Link>
+                <Link href={`/parcels/${parcel.id}`} className="inline-flex min-h-11 max-w-full items-center rounded-sm font-mono text-sm underline"><span className="break-all">{parcel.trackingNumber}</span></Link>
                 <p className="text-xs text-muted-foreground">Registered <time dateTime={parcel.createdAt}>{formatParcelTime(parcel.createdAt)}</time> · {parcel.weightKg} kg</p>
               </div>
               <div className="min-w-0 text-sm">
@@ -248,11 +248,15 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
       <Dialog open={!!assignment} onOpenChange={open => { if (!open && !pending) setAssignment(undefined); }}>
         {assignment && <DialogContent>
           <DialogTitle>{assignment.parcel.assignedRider ? 'Reassign Rider' : 'Assign Rider'}</DialogTitle>
-          <DialogDescription>Choose an active Rider for <span className="font-mono [overflow-wrap:anywhere] text-foreground">{assignment.parcel.trackingNumber}</span>. The saved parcel version is {assignment.parcel.version}.</DialogDescription>
+          <DialogDescription>Choose an active Rider for <span className="font-mono [overflow-wrap:anywhere] text-foreground">{assignment.parcel.trackingNumber}</span>.</DialogDescription>
           <div className="mt-5 grid gap-2">
             <Label htmlFor="assignment-rider">Active Rider</Label>
             <select id="assignment-rider" className="min-h-12 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={assignment.riderId} disabled={pending}
-              onChange={event => setAssignment(current => current ? { ...current, riderId: event.currentTarget.value, notice: undefined } : current)}>
+              onChange={event => {
+                // Read the value now: React clears currentTarget before a deferred state updater runs.
+                const riderId = event.currentTarget.value;
+                setAssignment(current => current ? { ...current, riderId, notice: undefined } : current);
+              }}>
               <option value="">Choose a Rider</option>
               {activeRiders.map(rider => <option key={rider.id} value={rider.id}>{rider.displayName}</option>)}
             </select>

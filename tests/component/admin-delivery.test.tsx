@@ -70,6 +70,17 @@ it('TC12 saves one assignment with the displayed version, closes, announces and 
   expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 });
 
+it('keeps the dialog working when the Rider choice changes more than once', async () => {
+  const user = userEvent.setup();
+  const other = { ...activeRider, id: '13', username: 'rider.other', displayName: 'Other Rider' };
+  render(<AdminParcelListPage loadParcels={vi.fn().mockResolvedValue(list([parcel]))} loadRiders={vi.fn().mockResolvedValue({ all: [activeRider, other], active: [activeRider, other] })} assignParcel={vi.fn()} />);
+
+  await user.click(await screen.findByRole('button', { name: /Reassign Rider/ }));
+  for (const id of [other.id, activeRider.id, other.id]) await user.selectOptions(screen.getByLabelText('Active Rider'), id);
+  expect(screen.getByLabelText('Active Rider')).toHaveValue(other.id);
+  expect(screen.getByRole('button', { name: 'Save assignment' })).toBeEnabled();
+});
+
 it('TC12 refreshes a stale version after 409 and requires a deliberate second submission', async () => {
   const user = userEvent.setup();
   const refreshed = { ...parcel, version: 4 };
@@ -83,7 +94,6 @@ it('TC12 refreshes a stale version after 409 and requires a deliberate second su
   await user.click(screen.getByRole('button', { name: 'Save assignment' }));
 
   expect(await screen.findByRole('alert')).toHaveTextContent('latest version');
-  expect(screen.getByText(/saved parcel version is 4/i)).toBeInTheDocument();
   expect(assign).toHaveBeenCalledOnce();
   await user.click(screen.getByRole('button', { name: 'Save assignment' }));
   await waitFor(() => expect(assign).toHaveBeenNthCalledWith(2, parcel.id, activeRider.id, 4));

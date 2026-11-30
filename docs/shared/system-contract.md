@@ -91,7 +91,7 @@ Prefix every endpoint below with /api/v1. JSON uses camelCase; database uses sna
 
 Principal = {id, username, displayName, role, mustChangePassword}. Never return password hashes, session digests or account security counters. UserSummary adds isActive and version for Admin lists.
 
-ParcelSummary = {id, trackingNumber, currentStatus, weightKg, createdAt, version}. ParcelDetail adds recipient:{name,phone,address}, assignedRider:{id,displayName,isActive} or null, history:[{status,changedAt}] (for the ADMIN role each item also carries changedBy:{id,displayName}), hasProof, anonymized and terminalAt. After anonymization recipient fields are null. Dashboard responses never contain recipient fields. Proof storage keys and filesystem paths never appear in an API response.
+ParcelSummary = {id, trackingNumber, currentStatus, weightKg, createdAt, version}. The Seller's own list (A11) adds recipientName; the assigned Rider's list (A16) adds recipientName and recipientAddress; both are null after anonymization. ParcelDetail adds recipient:{name,phone,address}, assignedRider:{id,displayName,isActive} or null, history:[{status,changedAt}] (for the ADMIN role each item also carries changedBy:{id,displayName}), hasProof, anonymized and terminalAt. After anonymization recipient fields are null. Dashboard responses never contain recipient fields. Proof storage keys and filesystem paths never appear in an API response.
 
 Paginated lists return {items,page,pageSize,total}; page starts at 1, pageSize defaults to 20 and is capped at 100. Sort newest first with id as a stable tie-breaker. Search is literal, length-limited and parameterized; wildcard characters must not broaden a search unexpectedly. Dynamic sorting uses an allowlist.
 
@@ -113,12 +113,12 @@ All authentication, authenticated/private and public-tracking API responses, inc
 | A08 | M1 | POST /admin/riders | Admin | {username,displayName,initialPassword}; 201 UserSummary; first-login password change required |
 | A09 | M1 | PATCH /admin/users/{userId}/status | Admin | {isActive,expectedVersion}; 200 UserSummary; only Seller/Rider targets |
 | A10 | M2 | POST /parcels | Seller | {recipientName,recipientPhone,recipientAddress,weightKg,clientRequestId}; 201 ParcelDetail; exact replay 200 |
-| A11 | M2 | GET /seller/parcels | Seller | q/status/page filters; paginated own ParcelSummary |
+| A11 | M2 | GET /seller/parcels | Seller | q/status/page filters; paginated own ParcelSummary plus recipientName |
 | A12 | M2 | GET /parcels/{parcelId} | Authorized private reader | 200 ParcelDetail; shared detail service used by all roles |
 | A13 | M2 | POST /public/tracking | Anyone (no CSRF token; same-origin check and limiter) | {trackingNumber}; 200 {history:[{status,changedAt}]}; unknown valid token 404 |
 | A14 | M3 | GET /admin/parcels | Admin | status/riderId/needsReassignment/page; paginated summary plus assignedRider |
 | A15 | M3 | PATCH /admin/parcels/{parcelId}/assignment | Admin | {riderId,expectedVersion}; 200 ParcelDetail |
-| A16 | M3 | GET /rider/parcels | Rider | status/page filters; paginated assigned ParcelSummary |
+| A16 | M3 | GET /rider/parcels | Rider | status/page filters; paginated assigned ParcelSummary plus recipientName and recipientAddress |
 | A17 | M3 | POST /rider/parcels/{parcelId}/status | Rider | multipart: status,expectedVersion, optional proof; 200 ParcelDetail |
 | A18 | M3 | GET /admin/dashboard | Admin | {counts:{REGISTERED,ASSIGNED,OUT_FOR_DELIVERY,DELIVERED,FAILED},total,generatedAt} |
 | A19 | M3 | GET /parcels/{parcelId}/proof | Authorized private reader | Image stream with fixed verified MIME, no-store and nosniff; no public static URL |

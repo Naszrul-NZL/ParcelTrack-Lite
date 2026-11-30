@@ -61,6 +61,10 @@ it('M3-PH3-TC13 submits one selected outcome and proof, then prevents a second p
   await user.click(screen.getByLabelText('Failed'));
   await user.upload(screen.getByLabelText('Proof photo'), proof);
   await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Cancel' }));
+  expect(update).not.toHaveBeenCalled();
+  await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Confirm outcome' }));
   expect(update).toHaveBeenCalledWith('12', 'FAILED', 3, proof);
   expect(screen.getByRole('button', { name: 'Saving outcome…' })).toBeDisabled();
   await act(async () => deferred.resolve());
@@ -79,6 +83,7 @@ it('M3-PH3-TC13 keeps the selected photo on 409 and requires refreshed props bef
   await user.click(screen.getByLabelText('Delivered'));
   await user.upload(screen.getByLabelText('Proof photo'), proof);
   await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Confirm outcome' }));
 
   expect(await screen.findByText('The parcel changed.')).toBeVisible();
   expect(screen.getByRole('button', { name: 'Refreshing parcel…' })).toBeDisabled();
@@ -89,6 +94,7 @@ it('M3-PH3-TC13 keeps the selected photo on 409 and requires refreshed props bef
   expect(await screen.findByRole('button', { name: 'Save outcome' })).toBeEnabled();
   expect(screen.getByLabelText('Proof photo')).toHaveProperty('files.0', proof);
   await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Confirm outcome' }));
   expect(update).toHaveBeenLastCalledWith('12', 'DELIVERED', 4, proof);
   expect(update).toHaveBeenCalledTimes(2);
 });
@@ -101,6 +107,7 @@ it('M3-PH3-TC13 refreshes after an uncertain result and never replays automatica
   await user.click(screen.getByLabelText('Delivered'));
   await user.upload(screen.getByLabelText('Proof photo'), jpg());
   await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Confirm outcome' }));
   expect(await screen.findByText('The result is uncertain.')).toBeVisible();
   expect(update).toHaveBeenCalledOnce();
   expect(changed).toHaveBeenCalledOnce();
@@ -131,6 +138,7 @@ it('M3-PH3-TC13 stops saying it will refresh once the refreshed parcel arrives a
   await user.click(screen.getByLabelText('Delivered'));
   await user.upload(screen.getByLabelText('Proof photo'), jpg());
   await user.click(screen.getByRole('button', { name: 'Save outcome' }));
+  await user.click(screen.getByRole('button', { name: 'Confirm outcome' }));
   expect(await screen.findByText(/The parcel will refresh before/)).toBeVisible();
 
   view.rerender(<RiderActionPanelView parcel={parcel('OUT_FOR_DELIVERY', 4)} onChanged={vi.fn()} updateStatus={update} />);

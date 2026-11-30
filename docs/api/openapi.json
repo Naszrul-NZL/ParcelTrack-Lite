@@ -1266,6 +1266,12 @@
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 9007199254740991
+                },
+                "recipientName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -1274,7 +1280,8 @@
                 "currentStatus",
                 "weightKg",
                 "createdAt",
-                "version"
+                "version",
+                "recipientName"
               ],
               "additionalProperties": false
             }
@@ -1601,6 +1608,18 @@
                   "type": "integer",
                   "exclusiveMinimum": 0,
                   "maximum": 9007199254740991
+                },
+                "recipientName": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "recipientAddress": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
                 }
               },
               "required": [
@@ -1609,7 +1628,9 @@
                 "currentStatus",
                 "weightKg",
                 "createdAt",
-                "version"
+                "version",
+                "recipientName",
+                "recipientAddress"
               ],
               "additionalProperties": false
             }

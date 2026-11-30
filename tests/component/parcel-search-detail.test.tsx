@@ -20,7 +20,7 @@ type Who = keyof typeof principals;
 const token = (digit: string) => 'PTL-' + digit.repeat(32);
 const summary = (id: string, digit: string, status = 'REGISTERED') =>
   ({ id, trackingNumber: token(digit), currentStatus: status, weightKg: '1.250', createdAt: '2026-01-01T00:00:00.000Z', version: 1 });
-const listOf = (items: ReturnType<typeof summary>[], total = items.length, page = 1) => Response.json({ page, pageSize: 20, total, items });
+const listOf = (items: ReturnType<typeof summary>[], total = items.length, page = 1) => Response.json({ page, pageSize: 20, total, items: items.map(item => ({ ...item, recipientName: 'Synthetic Recipient' })) });
 
 function detail(status: string, options: { rider?: string | null; hasProof?: boolean; anonymized?: boolean } = {}) {
   const rider = options.rider === undefined ? '21' : options.rider;

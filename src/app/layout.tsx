@@ -17,8 +17,7 @@ export default async function RootLayout({children}:{children:React.ReactNode}) 
       <AppNavigation />
       <ThemeToggle />
     </div></header>
-    <div className="preview-strip"><div className="page-width"><strong>Early build</strong><span>Sign-in, Seller registration, Rider delivery updates, and Admin assignment/dashboard tools are available. Proof viewing is still being built. Public tracking looks up real parcels; the sample journeys are synthetic.</span></div></div>
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="site-footer"><div className="page-width"><div><strong>ParcelTrack Lite</strong><p>Parcel registration and delivery tracking for RapidExpress.</p></div><span>Classroom project / Interface preview</span></div></footer>
+    <footer className="site-footer"><div className="page-width"><div><strong>ParcelTrack Lite</strong><p>Parcel registration and delivery tracking for RapidExpress.</p></div></div></footer>
   </SessionProvider></ThemeProvider></body></html>;
 }

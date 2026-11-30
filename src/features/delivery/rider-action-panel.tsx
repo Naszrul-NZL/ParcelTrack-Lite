@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle } from '@/components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { useSession } from '@/features/auth/session-provider';
 import { ApiFailure } from '@/shared/api-client';
@@ -69,6 +70,7 @@ export function RiderActionPanelView({ parcel, onChanged, updateStatus }: ViewPr
   const [photoError, setPhotoError] = useState<string>();
   const [notice, setNotice] = useState<Notice>();
   const [pending, setPending] = useState(false);
+  const [confirming, setConfirming] = useState<{ status: RiderOutcome; proof: File }>();
   const [awaitingRefresh, setAwaitingRefresh] = useState<typeof parcel>();
   const mutation = useRef(false);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -122,7 +124,7 @@ export function RiderActionPanelView({ parcel, onChanged, updateStatus }: ViewPr
       queueMicrotask(() => noticeRef.current?.focus());
       return;
     }
-    void submit(outcome, file!);
+    setConfirming({ status: outcome, proof: file! });
   }
 
   return <section className="parcel-detail-record grid gap-5" aria-labelledby="rider-action-title" aria-busy={pending}>
@@ -188,6 +190,17 @@ export function RiderActionPanelView({ parcel, onChanged, updateStatus }: ViewPr
         {pending ? 'Saving outcome…' : refreshing ? 'Refreshing parcel…' : 'Save outcome'}
       </Button>
     </form>}
+
+    <Dialog open={!!confirming} onOpenChange={open => { if (!open) setConfirming(undefined); }}>
+      {confirming && <DialogContent>
+        <DialogTitle>Mark as {confirming.status === 'DELIVERED' ? 'Delivered' : 'Failed'}?</DialogTitle>
+        <DialogDescription>This is the final outcome for this parcel and cannot be undone.</DialogDescription>
+        <DialogFooter>
+          <DialogClose render={<Button type="button" variant="outline" />}>Cancel</DialogClose>
+          <Button type="button" onClick={() => { setConfirming(undefined); void submit(confirming.status, confirming.proof); }}>Confirm outcome</Button>
+        </DialogFooter>
+      </DialogContent>}
+    </Dialog>
   </section>;
 }
 

@@ -13,9 +13,6 @@
   .site-header nav .nav-action:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
   .site-header nav .nav-note { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--destructive); }
   .theme-toggle { gap: 8px; font-weight: 500; border-color: var(--input); }
-  .preview-strip { border-bottom: 1px solid var(--border); }
-  .preview-strip > div { display: flex; align-items: baseline; gap: 16px; padding-block: 12px; color: var(--muted-foreground); font-size: 12px; }
-  .preview-strip strong { font-weight: 500; color: var(--foreground); flex-shrink: 0; }
   main { min-height: calc(100svh - 300px); }
   main:focus, .tracking-result:focus:not(:focus-visible) { outline: none; }
   .skip { position: absolute; left: 20px; top: -100px; z-index: 20; background: var(--primary); color: var(--primary-foreground); padding: 12px 20px; border-radius: 6px; }
@@ -43,7 +40,7 @@
   .docket-heading { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 22px 28px 0; color: var(--docket-muted-foreground); font-size: 12px; }
   .docket-identity { padding: 24px 28px; }
   .docket-caption { color: var(--docket-muted-foreground); font-size: 12px; }
-  .docket-identity h2 { font: 500 20px/1.5 ui-monospace, Consolas, monospace; letter-spacing: -.5px; overflow-wrap: anywhere; margin-block: 4px 10px; }
+  .docket-identity h2 { font: 500 20px/1.5 ui-monospace, Consolas, monospace; letter-spacing: -.5px; overflow-wrap: anywhere; margin-block: 4px 10px; word-break: break-all; }
   .docket-identity p { font-size: 14px; }
   .docket-perforation { position: relative; height: 1px; margin-inline: 18px; border-top: 1px dashed var(--docket-rule); }
   .docket-perforation::before, .docket-perforation::after { content: ''; position: absolute; width: 20px; height: 20px; border-radius: 50%; top: -10px; background: var(--background); }
@@ -79,6 +76,7 @@
   .tracking-status .lead { margin-top: 24px; max-width: 410px; min-height: 56px; }
   .last-update { margin-top: 20px; font-size: 12px; color: var(--muted-foreground); }
   .last-update time { display: block; margin-top: 4px; color: var(--foreground); font-size: 14px; }
+  .tracking-status h2.tracking-idle { font-size: clamp(44px, 5vw, 64px); letter-spacing: -1px; }
   .tracking-form { margin-top: 32px; }
   .tracking-form label { display: block; margin-bottom: 10px; }
   .tracking-privacy { margin-top: 24px; font-size: 12px; line-height: 1.7; color: var(--muted-foreground); }
@@ -112,16 +110,12 @@
   .password-input button { position: absolute; right: 4px; top: 3px; color: var(--primary); }
   .sign-in-button { width: 100%; margin-top: 28px; }
   .form-feedback { margin-top: 24px; }
-  .sign-in-preview-note { padding-top: 24px; margin-top: 28px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted-foreground); }
-  .sign-in-preview-note strong { color: var(--foreground); font-weight: 500; }
-  .sign-in-preview-note p { margin-top: 6px; }
   .guard-status { font-size: 14px; color: var(--muted-foreground); }
   .guard-alert { margin-top: 24px; max-width: 560px; }
   .guard-alert p { font-size: 14px; }
+  /* Guard states rendered straight into <main> have no page-width wrapper. */
+  main > .guard-status, main > .guard-alert { margin-block: 48px; margin-inline: max(20px, (100% - 1160px) / 2) 20px; }
   .workspace-page { padding-block: 64px 80px; }
-  .workspace-placeholder h1 { font-size: clamp(40px, 6vw, 64px); letter-spacing: -1px; margin-top: 12px; overflow-wrap: anywhere; }
-  .workspace-placeholder .lead { margin-top: 16px; max-width: 560px; }
-  .workspace-placeholder .guard-status { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border); max-width: 560px; }
   .login-track-link { margin-top: 16px; font-size: 13px; color: var(--muted-foreground); }
   .login-track-link a { display: inline-flex; align-items: center; min-height: 44px; }
   .workspace-preview { background: var(--muted); padding: 48px 40px; display: flex; flex-direction: column; border-left: 1px solid var(--border); }
@@ -134,8 +128,6 @@
   .workspace-preview-content > p { margin-top: 20px; font-size: 15px; color: var(--muted-foreground); }
   .workspace-preview-content ul { margin: 32px 0 0; padding: 0; list-style: none; font-size: 14px; }
   .workspace-preview-content li { border-top: 1px solid var(--border); padding-block: 16px; }
-  .workspace-preview-foot { margin-top: auto; padding-top: 40px; }
-  .workspace-preview-foot p { margin-top: 10px; font-size: 12px; color: var(--muted-foreground); }
   .site-footer { border-top: 1px solid var(--border); }
   .site-footer > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 32px; font-size: 12px; color: var(--muted-foreground); }
   .site-footer strong { font-weight: 600; color: var(--foreground); }
@@ -155,7 +147,6 @@
     .brand { margin-right: auto; }
     .site-header nav { width: 100%; order: 3; margin: 0; gap: 28px; padding-bottom: 8px; }
     .site-header nav a { padding-inline: 2px; }
-    .preview-strip > div { gap: 6px; flex-direction: column; font-size: 12px; }
     .home-hero { grid-template-columns: 1fr; gap: 48px; padding-block: 48px; }
     .hero-copy h1 { font-size: 88px; }
     .hero-copy .lead { max-width: 480px; }
@@ -225,7 +216,7 @@
   .seller-parcel-records { border-block-start: 1px solid var(--border); }
   .seller-parcel-record { display: grid; align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; min-height: 64px; padding: 12px 8px; border-bottom: 1px solid var(--border); }
   .seller-parcel-record:hover { background: var(--accent); }
-  .parcel-reference { font-family: var(--font-mono, monospace); font-size: .875rem; color: var(--primary); overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: .16em; }
+  .parcel-reference { font-family: var(--font-mono, monospace); font-size: .875rem; color: var(--primary); word-break: break-all; text-decoration: underline; text-underline-offset: .16em; }
   .parcel-record-status { font-weight: 600; }
   .parcel-record-time { color: var(--muted-foreground); font-size: .875rem; }
   .parcel-empty { padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
@@ -251,5 +242,6 @@
   @media (max-width: 700px) {
     .seller-parcel-record { grid-template-columns: minmax(0, 1fr); gap: 4px; }
     .parcel-form-fields, .parcel-detail-layout { grid-template-columns: minmax(0, 1fr); }
+    .parcel-detail-layout.rider-first > :last-child { order: -1; }
   }
 }
