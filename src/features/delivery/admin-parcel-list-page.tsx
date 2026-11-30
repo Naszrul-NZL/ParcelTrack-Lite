@@ -168,10 +168,10 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
         <Link href="/admin/dashboard" className={buttonVariants({ variant: 'outline', className: 'min-h-11' })}>Dashboard</Link>
       </div>
 
-      <div className="grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
+      <div className="workspace-filters lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] lg:items-end">
         <div className="grid min-w-0 gap-2">
           <Label htmlFor="admin-parcel-status">Status</Label>
-          <select id="admin-parcel-status" className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={filters.status ?? ''} disabled={pending}
+          <select id="admin-parcel-status" className="native-select" value={filters.status ?? ''} disabled={pending}
             onChange={event => updateFilters({ status: STATUSES.find(status => status === event.currentTarget.value) })}>
             <option value="">All statuses</option>
             {STATUSES.map(status => <option key={status} value={status}>{PARCEL_PRESENTATION[status].label}</option>)}
@@ -179,13 +179,13 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
         </div>
         <div className="grid min-w-0 gap-2">
           <Label htmlFor="admin-parcel-rider">Assigned Rider</Label>
-          <select id="admin-parcel-rider" className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={filters.riderId ?? ''} disabled={!riders || pending}
+          <select id="admin-parcel-rider" className="native-select" value={filters.riderId ?? ''} disabled={!riders || pending}
             onChange={event => updateFilters({ riderId: event.currentTarget.value || undefined })}>
             <option value="">All Riders</option>
             {riders?.map(rider => <option key={rider.id} value={rider.id}>{rider.displayName}{rider.isActive ? '' : ' (inactive)'}</option>)}
           </select>
         </div>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-md px-1 text-sm font-medium">
+        <label className="flex min-h-12 cursor-pointer items-center gap-3 rounded-md px-1 text-sm font-medium">
           <input type="checkbox" className="size-5 accent-primary" checked={!!filters.needsReassignment} disabled={pending}
             onChange={event => updateFilters({ needsReassignment: event.currentTarget.checked || undefined })} />
           Needs reassignment only
@@ -205,7 +205,7 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
           <p role="alert" className="text-destructive">Could not load the Admin parcel list.</p>
           <Button type="button" variant="outline" onClick={() => setAttempt(current => current + 1)}>Retry parcel list</Button>
         </div>}
-        {data?.total === 0 && <div className="rounded-lg border border-border bg-card p-5">
+        {data?.total === 0 && <div className="parcel-empty">
           <h2 className="text-3xl">{hasFilters ? 'No matching parcels' : 'No parcels yet'}</h2>
           <p className="mt-2 text-sm text-muted-foreground">
             {filters.needsReassignment
@@ -214,11 +214,11 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
           </p>
         </div>}
         {data && data.total > 0 && data.items.length === 0 && <p className="text-muted-foreground">There are no parcels on this page.</p>}
-        {!!data?.items.length && <ul aria-label="Admin parcel records" className="divide-y divide-border border-y border-border">
+        {!!data?.items.length && <ul aria-label="Admin parcel records" className="record-list">
           {data.items.map(parcel => {
             const attention = needsReassignment(parcel);
-            return <li key={parcel.id} className={cn('grid min-w-0 gap-4 py-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,.9fr)_auto] lg:items-center', attention && 'bg-accent px-3')}>
-              <div className="grid min-w-0 justify-items-start gap-2">
+            return <li key={parcel.id} className={cn('grid min-w-0 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,.9fr)_auto] lg:items-center', attention && 'record-attention')}>
+              <div className="grid min-w-0 justify-items-start gap-1">
                 <div className="flex flex-wrap items-center gap-2">
                   <ParcelStatusBadge status={parcel.currentStatus} />
                   {attention && <span className="rounded-sm bg-journey-current px-2 py-1 text-xs font-semibold text-journey-current-foreground">Needs reassignment</span>}
@@ -251,7 +251,7 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
           <DialogDescription>Choose an active Rider for <span className="font-mono [overflow-wrap:anywhere] text-foreground">{assignment.parcel.trackingNumber}</span>.</DialogDescription>
           <div className="mt-5 grid gap-2">
             <Label htmlFor="assignment-rider">Active Rider</Label>
-            <select id="assignment-rider" className="min-h-12 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={assignment.riderId} disabled={pending}
+            <select id="assignment-rider" className="native-select" value={assignment.riderId} disabled={pending}
               onChange={event => {
                 // Read the value now: React clears currentTarget before a deferred state updater runs.
                 const riderId = event.currentTarget.value;

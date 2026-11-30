@@ -6,9 +6,9 @@
   .brand span { color: var(--muted-foreground); font-size: 14px; font-weight: 400; letter-spacing: 0; }
   .site-header nav { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-left: auto; }
   .site-header nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 500; color: var(--muted-foreground); text-decoration: none; }
-  .site-header nav a[aria-current="page"] { color: var(--primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
+  .site-header nav a[aria-current] { color: var(--primary); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 8px; }
   .site-header nav a:hover { color: var(--primary); }
-  .site-header nav .nav-action { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted-foreground); cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+  .site-header nav .nav-action { display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: var(--muted-foreground); cursor: pointer; }
   .site-header nav .nav-action:hover { color: var(--primary); }
   .site-header nav .nav-action:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
   .site-header nav .nav-note { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; color: var(--destructive); }
@@ -210,16 +210,35 @@
 
 @layer components {
   .parcel-workspace { padding-block: clamp(32px, 6vw, 64px) 64px; }
-  .parcel-workspace-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .parcel-workspace-header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
   .parcel-workspace-header h1 { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -.02em; }
-  .parcel-workspace-header .section-label { margin-top: 8px; }
-  .seller-parcel-records { border-block-start: 1px solid var(--border); }
-  .seller-parcel-record { display: grid; align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; min-height: 64px; padding: 12px 8px; border-bottom: 1px solid var(--border); }
+  .parcel-workspace-header .section-label { margin-top: 12px; font-size: 14px; }
+  .parcel-workspace > section > .text-link { min-height: 32px; margin-bottom: 8px; }
+  /* Native select styled to match Input: same height, boundary and focus, with a drawn chevron. */
+  .native-select { appearance: none; min-height: 48px; min-width: 0; width: 100%; padding: 0 40px 0 12px; border: 1px solid var(--input); border-radius: 6px; color: var(--foreground); font-size: 15px; transition: border-color 140ms; background: var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none' stroke='%23858098' stroke-width='1.6'%3E%3Cpath d='M1 1.5l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center; }
+  .native-select:hover:not(:disabled) { border-color: var(--primary); }
+  .native-select:focus-visible { outline: 3px solid var(--ring); outline-offset: 4px; }
+  .native-select:disabled { background-color: var(--muted); color: var(--muted-foreground); cursor: not-allowed; }
+  /* Filter bar shared by staff lists. */
+  .workspace-filters { display: grid; gap: 16px; align-items: start; padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  /* Record list shared by staff lists: one flat surface, rows divided by quiet rules. */
+  .record-list { border: 1px solid var(--border); border-radius: 8px; background: var(--card); color: var(--card-foreground); overflow: hidden; }
+  .record-list > li + li { border-top: 1px solid var(--border); }
+  .record-list > li { padding: 16px 20px; }
+  .record-list > li.record-attention { background: var(--accent); box-shadow: inset 4px 0 0 var(--journey-current); }
+  .record-list > li.record-muted { background: var(--muted); }
+  .record-count { font-size: 13px; color: var(--muted-foreground); margin-bottom: 8px; }
+  .seller-parcel-records { border: 1px solid var(--border); border-radius: 8px; background: var(--card); overflow: hidden; }
+  .seller-parcel-records-head { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding: 12px 20px; border-bottom: 1px solid var(--border); background: var(--muted); color: var(--muted-foreground); font-size: 12px; font-weight: 500; }
+  .seller-parcel-records li + li { border-top: 1px solid var(--border); }
+  .seller-parcel-record { display: grid; align-items: center; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 16px; min-height: 72px; padding: 14px 20px; color: var(--foreground); text-decoration: none; transition: background-color 140ms; }
   .seller-parcel-record:hover { background: var(--accent); }
-  .parcel-reference { font-family: var(--font-mono, monospace); font-size: .875rem; color: var(--primary); word-break: break-all; text-decoration: underline; text-underline-offset: .16em; }
+  .seller-parcel-record:hover .parcel-reference { text-decoration-thickness: 2px; }
+  .parcel-reference { font-family: var(--font-mono, monospace); font-size: .875rem; font-weight: 500; color: var(--primary); word-break: break-all; text-decoration: underline; text-underline-offset: .16em; }
   .parcel-record-status { font-weight: 600; }
   .parcel-record-time { color: var(--muted-foreground); font-size: .875rem; }
-  .parcel-empty { padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  .parcel-empty { padding: 32px 24px; border: 1px dashed var(--input); border-radius: 8px; background: var(--card); }
+  .parcel-empty .section-label { margin-top: 8px; font-size: 14px; }
   .parcel-empty h2, .parcel-detail-record h2 { font-size: 1.75rem; }
   .parcel-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .parcel-register-form { max-width: 44rem; padding: clamp(16px, 4vw, 32px); border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
@@ -233,14 +252,22 @@
   .parcel-register-form button { margin-top: 20px; }
   .parcel-confirmation-docket { max-width: 38rem; }
   .parcel-detail-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 5vw, 48px); }
-  .parcel-detail-record { padding: 20px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
-  .parcel-detail-record dl { display: grid; gap: 16px; margin-top: 16px; }
-  .parcel-detail-record dt { color: var(--muted-foreground); font-size: .875rem; }
+  .parcel-detail-record { padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--card); }
+  .parcel-detail-record h2 + .section-label { margin-top: 12px; overflow-wrap: anywhere; }
+  .parcel-detail-record dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px 24px; margin: 20px 0 0; padding-top: 20px; border-top: 1px solid var(--border); }
+  .parcel-detail-record dl > div:nth-child(3) { grid-column: 1 / -1; }
+  .parcel-detail-record dt { color: var(--muted-foreground); font-size: .8125rem; }
+  .parcel-detail-record dd { margin-left: 0; font-weight: 500; }
   .parcel-detail-record dd { margin-top: 4px; overflow-wrap: anywhere; }
   .parcel-recipient-address { white-space: pre-wrap; }
 
+  @media (min-width: 640px) { .workspace-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1024px) { .workspace-filters { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); } }
   @media (max-width: 700px) {
-    .seller-parcel-record { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .seller-parcel-records-head { display: none; }
+    .seller-parcel-record { grid-template-columns: minmax(0, 1fr); gap: 6px; padding-inline: 16px; }
+    .record-list > li { padding-inline: 16px; }
+    .parcel-detail-record dl { grid-template-columns: minmax(0, 1fr); }
     .parcel-form-fields, .parcel-detail-layout { grid-template-columns: minmax(0, 1fr); }
     .parcel-detail-layout.rider-first > :last-child { order: -1; }
   }

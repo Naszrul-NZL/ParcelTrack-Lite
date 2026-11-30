@@ -24,9 +24,14 @@ export function AppNavigation() {
     else setFailed(true);
   }
 
+  // Pages inside a workspace (a form, another Admin list) mark the first link from the same section.
+  const section = (href: string) => href.split('/').slice(0, 2).join('/') + '/';
+  const current = links.find(([href]) => href === pathname)?.[0]
+    ?? links.find(([href]) => href !== '/' && pathname.startsWith(section(href)))?.[0];
+
   return <nav aria-label="Main navigation">
     {links.map(([href, label]) =>
-      <Link key={href} href={href} aria-current={pathname === href ? 'page' : undefined}>{label}</Link>,
+      <Link key={href} href={href} aria-current={href === current ? (href === pathname ? 'page' : 'true') : undefined}>{label}</Link>,
     )}
     {principal && <button type="button" className="nav-action" onClick={signOut}>Sign out</button>}
     {failed && <span className="nav-note" role="alert">Couldn’t sign out. Try again.</span>}

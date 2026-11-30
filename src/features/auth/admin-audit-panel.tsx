@@ -93,7 +93,7 @@ export function AdminAuditPanel({ api }: { api: AdminUsersApi }) {
     <div id="audit-body" hidden={!open} className="grid gap-4">
       <div className="grid max-w-sm gap-2">
         <Label htmlFor="audit-type">Event type</Label>
-        <select id="audit-type" className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={filters.eventType ?? ''}
+        <select id="audit-type" className="native-select" value={filters.eventType ?? ''}
           onChange={event => setFilters({ eventType: AUDIT_TYPES.find(type => type === event.currentTarget.value), page: 1 })}>
           <option value="">All events</option>
           {AUDIT_TYPES.map(type => <option key={type} value={type}>{EVENT_LABEL[type]}</option>)}
@@ -105,8 +105,8 @@ export function AdminAuditPanel({ api }: { api: AdminUsersApi }) {
         <Button type="button" variant="outline" onClick={() => setAttempt(count => count + 1)}>Retry activity</Button>
       </div>}
       {data?.total === 0 && <p className="rounded-lg border border-border bg-card p-4 text-sm text-muted-foreground">{filters.eventType ? 'No events of this type yet.' : 'No activity has been recorded yet.'}</p>}
-      {!!data?.items.length && <ul aria-label="Recent activity" className="divide-y divide-border border-y border-border">
-        {data.items.map(event => <li key={event.id} className="grid min-w-0 gap-1 py-3 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
+      {!!data?.items.length && <ul aria-label="Recent activity" className="record-list">
+        {data.items.map(event => <li key={event.id} className="grid min-w-0 gap-1 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-4">
           <time dateTime={event.occurredAt} className="text-xs text-muted-foreground sm:pt-1">{formatParcelTime(event.occurredAt)}</time>
           <div className="min-w-0">
             <p className="text-sm font-semibold">{EVENT_LABEL[event.eventType]}{event.outcome === 'FAILURE' && <span className="ml-2 rounded-sm border border-destructive px-1.5 py-0.5 text-xs font-medium text-destructive">Failed</span>}</p>

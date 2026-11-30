@@ -50,17 +50,17 @@ export function AdminDashboardPage({ loadDashboard, adminName }: Props) {
         <Button type="button" variant="outline" onClick={() => setAttempt(current => current + 1)}>Retry dashboard</Button>
       </div>}
       {data && <div className="grid gap-7">
-        <div className="flex flex-wrap items-end justify-between gap-4 border-y border-border py-5">
+        <div className="flex flex-wrap items-end justify-between gap-4 rounded-lg border border-border bg-card px-6 py-5">
           <div>
             <p className="section-label">All retained parcels</p>
-            <p className="font-heading text-6xl font-semibold leading-none">{data.total}</p>
+            <p className="mt-2 font-heading text-7xl font-semibold leading-none tabular-nums">{data.total}</p>
           </div>
           <Link href="/admin/parcels" className="inline-flex min-h-11 items-center text-sm font-semibold underline">View all parcels</Link>
         </div>
-        <dl aria-label="Parcel counts by status" className="divide-y divide-border border-y border-border">
-          {STATUSES.map(status => <div key={status} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-5 py-4 sm:py-5">
-            <dt><Link href={statusHref(status)} className="inline-flex min-h-11 items-center text-base font-semibold underline">{PARCEL_PRESENTATION[status].label}</Link></dt>
-            <dd className="font-heading text-5xl font-semibold leading-none tabular-nums">{data.counts[status]}</dd>
+        <dl aria-label="Parcel counts by status" className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {STATUSES.map(status => <div key={status} className="flex flex-col-reverse justify-end gap-3 rounded-lg border border-border bg-card px-5 py-4">
+            <dt><Link href={statusHref(status)} className="inline-flex min-h-11 items-center text-sm font-semibold underline">{PARCEL_PRESENTATION[status].label}</Link></dt>
+            <dd className={'m-0 font-heading text-5xl font-semibold leading-none tabular-nums' + (data.counts[status] ? '' : ' text-muted-foreground')}>{data.counts[status]}</dd>
           </div>)}
         </dl>
         <p className="text-sm text-muted-foreground">Counts generated <time dateTime={data.generatedAt}>{formatParcelTime(data.generatedAt)}</time>.</p>

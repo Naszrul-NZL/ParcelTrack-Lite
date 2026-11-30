@@ -72,6 +72,7 @@
     "jsdom": "29.1.1",
     "node-pg-migrate": "9.0.0",
     "postcss": "8.5.32",
+    "supabase": "^3.4.0",
     "tailwindcss": "4.3.5",
     "tsx": "4.23.15",
     "typescript": "6.0.3",

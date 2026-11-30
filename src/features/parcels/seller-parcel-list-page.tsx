@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { FieldFeedback } from '@/components/field-feedback';
+import { ParcelStatusBadge } from '@/components/parcel-status';
 import { Button, buttonVariants } from '@/components/ui/button';
 import { Alert, AlertTitle } from '@/components/ui/alert';
 import { Input } from '@/components/ui/input';
@@ -21,7 +22,7 @@ const SEARCH_MAX = 64;
 type Sort = typeof PARCEL_SORTS[number];
 type Filters = { q: string; status: ParcelStatus | ''; sort: Sort };
 const SORT_LABEL: Record<Sort, string> = { createdAt: 'Newest first', currentStatus: 'Delivery stage' };
-const selectClass = 'min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground';
+const selectClass = 'native-select';
 
 /** Builds the A11 query. Search text stays in the request only; it is never put in the page URL. */
 function listPath(filters: Filters, page: number) {
@@ -68,7 +69,7 @@ function SellerParcelList() {
       <Link href="/seller/parcels/new" className={buttonVariants({ className: 'min-h-11' })}>New parcel</Link>
     </div>
 
-    <div role="search" aria-label="Find parcels" className="mb-6 grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)] items-start">
+    <div role="search" aria-label="Find parcels" className="workspace-filters mb-6">
       <div className="grid min-w-0 gap-2">
         <Label htmlFor="seller-parcel-search">Search</Label>
         <Input id="seller-parcel-search" type="search" value={text} onChange={event => setText(event.target.value)} autoComplete="off" spellCheck={false}
@@ -111,19 +112,22 @@ function SellerParcelList() {
         <h2>No parcels yet</h2><p className="section-label">Register a parcel to get its tracking number.</p>
       </div>)}
     {list && list.total > 0 && <>
-      <p className="section-label mb-2">{list.total === 1 ? '1 parcel' : `${list.total} parcels`}{filtered ? ' match' : ''}</p>
-      <ul className="seller-parcel-records" aria-label="Parcel records">
+      <p className="record-count">{list.total === 1 ? '1 parcel' : `${list.total} parcels`}{filtered ? ' match' : ''}</p>
+      <div className="seller-parcel-records">
+      <div className="seller-parcel-records-head" aria-hidden="true"><span>Tracking number · recipient</span><span>Status</span><span>Registered</span></div>
+      <ul aria-label="Parcel records">
         {list.items.map(parcel => <li key={parcel.id}>
           <Link className="seller-parcel-record" href={'/parcels/' + parcel.id}>
             <span className="grid min-w-0">
               <span className="parcel-reference">{parcel.trackingNumber}</span>
               <span className="text-sm [overflow-wrap:anywhere]">{parcel.recipientName ?? 'Recipient removed'}</span>
             </span>
-            <span className="parcel-record-status">{PARCEL_PRESENTATION[parcel.currentStatus].label}</span>
+            <span className="parcel-record-status"><ParcelStatusBadge status={parcel.currentStatus} /></span>
             <time className="parcel-record-time" dateTime={parcel.createdAt}>{formatParcelTime(parcel.createdAt)}</time>
           </Link>
         </li>)}
       </ul>
+      </div>
       {list.items.length === 0 && <p className="guard-status">There are no parcels on this page.</p>}
       {(pages > 1 || page > 1) && <nav className="parcel-pagination" aria-label="Parcel pages">
         <Button type="button" variant="outline" className="min-h-11" disabled={page <= 1} onClick={() => setPage(page - 1)}>Previous</Button>
