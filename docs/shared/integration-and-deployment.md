@@ -28,6 +28,14 @@ Proof objects live in a private Supabase Storage bucket backed by persistent Doc
 
 Cloud hosting is deferred to PH5 and EXT-04. A self-hosted Supabase Docker stack needs a reachable Docker host; Vercel alone cannot run it or reach a developer's localhost. A later Vercel-hosted Next.js app would require separately hosted Supabase plus verified TLS, networking, pool limits and request limits. A single Linux cloud host running Next.js and Supabase remains a candidate; no provider, free entitlement, budget, capacity or live URL is promised. Source cloud/full-marks requirements remain unchanged.
 
+## Vercel and hosted Supabase pipeline
+
+Added 30 November 2026 at the project owner's request: production runs the Next.js app on Vercel (project `parceltrack-lite`, functions in `sin1`) against a hosted Supabase project (`okaxrvxzwceecizzipxk`, ap-southeast-1, PostgreSQL 17). This is a candidate PH5 topology; it does not by itself pass G5a. Local development keeps the self-hosted stack above.
+
+[`deploy.yml`](../../.github/workflows/deploy.yml) runs after Foundation checks pass for a push to `main`, or manually. Its `migrate` job uses the Supabase CLI to require a healthy project, then runs `db:bootstrap`, `db:migrate`, `db:verify` and `storage:init` over the IPv4 session pooler (port 5432). Only after that does the `deploy` job have Vercel build and release the commit, then smoke-test health, the home page and the database-backed CSRF bootstrap. Vercel Git deployments are disabled in `vercel.json` so a build can never run ahead of its migrations.
+
+The web runtime connects as `app_runtime`/`tracking_runtime` through the transaction pooler (port 6543, `DB_POOL_MAX=1`); all session settings and locks are transaction-scoped, so this is pooler-safe. Vercel holds only web credentials. Bootstrap, migration and role passwords live in the GitHub `production` environment. The originals are kept privately in the owner's `.local/production/secrets.json`. Connection strings use `sslmode=no-verify` (TLS without certificate verification) because Supabase's pooler certificate chains to its own CA. Pinning that CA is a hardening follow-up. Pre-migration backups are not yet automated; see [Backup and restore](#backup-and-restore).
+
 ## Deployment sequence and rollback
 
 1. Prove clean local setup, restricted-role SQL, real HTTP integration and browser journeys. Record commit, Next.js build/release ID, application migration revision and Supabase Compose/image versions.

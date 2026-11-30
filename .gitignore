@@ -21,3 +21,5 @@ infra/supabase/vendor/volumes/pooler/.env
 .local/
 *.tsbuildinfo
 __pycache__/
+.vercel/
+supabase/.temp/

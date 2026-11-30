@@ -1,0 +1,14 @@
+# Only the application source is uploaded. Private configuration, local stacks and evidence stay behind.
+.env
+.env.*
+!.env.example
+.local/
+.next/
+node_modules/
+infra/
+supabase/
+test-results/
+playwright-report/
+coverage/
+deliverables/
+*.tsbuildinfo

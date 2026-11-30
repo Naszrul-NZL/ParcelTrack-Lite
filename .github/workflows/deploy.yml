@@ -1,0 +1,93 @@
+name: Deploy production
+# Runs after "Foundation checks" passes for a push to main, or manually. Migrations run once here, in a private
+# operator job, before the web build is released; never per request or inside the Next.js build.
+on:
+  workflow_run:
+    workflows: [Foundation checks]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+jobs:
+  migrate:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: production
+    env:
+      APP_ENV: production
+      PROOF_BUCKET: delivery-proofs
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+      SUPABASE_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+      SUPABASE_INTERNAL_URL: ${{ vars.SUPABASE_INTERNAL_URL }}
+      BOOTSTRAP_DATABASE_URL: ${{ secrets.BOOTSTRAP_DATABASE_URL }}
+      MIGRATION_DATABASE_URL: ${{ secrets.MIGRATION_DATABASE_URL }}
+      APP_DATABASE_URL: ${{ secrets.APP_DATABASE_URL }}
+      STORAGE_SERVICE_KEY: ${{ secrets.STORAGE_SERVICE_KEY }}
+      DB_PASSWORD_MIGRATION_OWNER: ${{ secrets.DB_PASSWORD_MIGRATION_OWNER }}
+      DB_PASSWORD_APP_RUNTIME: ${{ secrets.DB_PASSWORD_APP_RUNTIME }}
+      DB_PASSWORD_TRACKING_RUNTIME: ${{ secrets.DB_PASSWORD_TRACKING_RUNTIME }}
+      DB_PASSWORD_MAINTENANCE_RUNTIME: ${{ secrets.DB_PASSWORD_MAINTENANCE_RUNTIME }}
+      DB_PASSWORD_OPS_RUNTIME: ${{ secrets.DB_PASSWORD_OPS_RUNTIME }}
+      DB_PASSWORD_BACKUP_OPERATOR: ${{ secrets.DB_PASSWORD_BACKUP_OPERATOR }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.14.0'
+          cache: npm
+      - uses: supabase/setup-cli@d239d1052f6f024a8d746d7e5aeddead63b9cb53
+        with:
+          version: 3.1.0
+      - name: Require a healthy Supabase project
+        run: |
+          status=$(supabase projects list -o json | node -e "let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const j=JSON.parse(s);const p=(j.projects??j).find(x=>(x.ref??x.id)===process.env.SUPABASE_PROJECT_REF);console.log(p?p.status:'')})")
+          echo "Supabase project status: ${status:-not found}"
+          if [ "$status" != "ACTIVE_HEALTHY" ]; then
+            echo "::error::Supabase project is not healthy (paused free-tier projects must be restored in the dashboard)."
+            exit 1
+          fi
+      - run: npm ci
+      # Idempotent: existing role passwords, users, parcels and proofs are preserved on every run.
+      - run: npm run db:bootstrap
+      - run: npm run db:migrate
+      - run: npm run db:verify
+      - run: npm run storage:init
+  deploy:
+    needs: migrate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.PRODUCTION_URL }}
+    env:
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      PRODUCTION_URL: ${{ vars.PRODUCTION_URL }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.14.0'
+      # Vercel builds remotely with the production environment it holds; .vercelignore keeps private files out.
+      - name: Deploy to Vercel production
+        run: npx --yes vercel@68.0.0 deploy --prod --yes --token "$VERCEL_TOKEN"
+      - name: Smoke test the live URL
+        run: |
+          for path in /api/v1/health /; do
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --retry 5 --retry-all-errors --retry-delay 5 "$PRODUCTION_URL$path")
+            echo "$path -> $code"
+            [ "$code" = "200" ] || exit 1
+          done
+          # The CSRF bootstrap writes an anonymous session, proving the web role reaches Supabase.
+          curl -fsS --retry 3 --retry-delay 5 "$PRODUCTION_URL/api/v1/auth/csrf" -H "Origin: $PRODUCTION_URL" -o /dev/null
+          echo "Database-backed CSRF bootstrap OK"
