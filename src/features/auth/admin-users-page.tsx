@@ -181,10 +181,10 @@ export function AdminUsersPage({ api, adminId, adminName, initialFilters }: Prop
       <Button type="button" onClick={() => { setNotice(undefined); setCreating(true); }}>Create Rider</Button>
     </div>
 
-    <div className="grid gap-4 border-y border-border py-5 sm:grid-cols-2 lg:max-w-2xl">
+    <div className="workspace-filters lg:max-w-2xl lg:grid-cols-2">
       <div className="grid min-w-0 gap-2">
         <Label htmlFor="user-role">Role</Label>
-        <select id="user-role" className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={filters.role ?? ''}
+        <select id="user-role" className="native-select" value={filters.role ?? ''}
           onChange={event => updateFilters({ role: ROLES.find(role => role === event.currentTarget.value) })}>
           <option value="">All roles</option>
           {ROLES.map(role => <option key={role} value={role}>{ROLE_LABEL[role]}</option>)}
@@ -192,7 +192,7 @@ export function AdminUsersPage({ api, adminId, adminName, initialFilters }: Prop
       </div>
       <div className="grid min-w-0 gap-2">
         <Label htmlFor="user-status">Status</Label>
-        <select id="user-status" className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground" value={filters.isActive === undefined ? '' : String(filters.isActive)}
+        <select id="user-status" className="native-select" value={filters.isActive === undefined ? '' : String(filters.isActive)}
           onChange={event => updateFilters({ isActive: event.currentTarget.value === '' ? undefined : event.currentTarget.value === 'true' })}>
           <option value="">Active and disabled</option>
           <option value="true">Active only</option>
@@ -209,13 +209,13 @@ export function AdminUsersPage({ api, adminId, adminName, initialFilters }: Prop
         <p role="alert" className="text-destructive">Could not load the account list.</p>
         <Button type="button" variant="outline" onClick={refresh}>Retry account list</Button>
       </div>}
-      {data?.total === 0 && <div className="rounded-lg border border-border bg-card p-5">
+      {data?.total === 0 && <div className="parcel-empty">
         <h2 className="text-3xl">{hasFilters ? 'No matching accounts' : 'No accounts yet'}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{hasFilters ? 'Change the filters to see other accounts.' : 'Accounts will appear here once people register.'}</p>
       </div>}
       {data && data.total > 0 && data.items.length === 0 && <p className="text-muted-foreground">There are no accounts on this page.</p>}
-      {!!data?.items.length && <ul aria-label="Accounts" className="divide-y divide-border border-y border-border">
-        {data.items.map(user => <li key={user.id} className={cn('grid min-w-0 gap-3 py-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-center', !user.isActive && 'bg-muted px-3')}>
+      {!!data?.items.length && <ul aria-label="Accounts" className="record-list">
+        {data.items.map(user => <li key={user.id} className={cn('grid min-w-0 gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-center', !user.isActive && 'record-muted')}>
           <div className="min-w-0">
             <p className="flex flex-wrap items-center gap-2">
               <span className="font-semibold [overflow-wrap:anywhere]">{user.displayName}</span>
@@ -227,8 +227,8 @@ export function AdminUsersPage({ api, adminId, adminName, initialFilters }: Prop
             <p className="mt-1 font-mono text-xs text-muted-foreground [overflow-wrap:anywhere]">{user.username}</p>
           </div>
           {managed(user) && user.id !== adminId && <div className="flex flex-wrap gap-2">
-            <Button type="button" variant="outline" onClick={() => setConfirm({ kind: 'reset', user })}>Reset password{' '}<span className="sr-only">for {user.displayName}</span></Button>
-            <Button type="button" variant="outline" onClick={() => setConfirm({ kind: 'status', user })}>{user.isActive ? 'Disable' : 'Reactivate'}{' '}<span className="sr-only">{user.displayName}</span></Button>
+            <Button type="button" variant="outline" size="sm" onClick={() => setConfirm({ kind: 'reset', user })}>Reset password{' '}<span className="sr-only">for {user.displayName}</span></Button>
+            <Button type="button" variant="outline" size="sm" onClick={() => setConfirm({ kind: 'status', user })}>{user.isActive ? 'Disable' : 'Reactivate'}{' '}<span className="sr-only">{user.displayName}</span></Button>
           </div>}
         </li>)}
       </ul>}

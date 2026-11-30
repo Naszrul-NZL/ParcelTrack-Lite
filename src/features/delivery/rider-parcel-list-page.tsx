@@ -78,11 +78,11 @@ export function RiderParcelListPage({ loadParcels, startDelivery, riderName }: P
           {riderName && <p className="section-label">Signed in as {riderName}.</p>}
         </div>
       </div>
-      <div className="grid max-w-60 gap-2">
+      <div className="grid max-w-72 gap-2">
         <Label htmlFor="rider-status">Status</Label>
         <select
           id="rider-status"
-          className="min-h-11 min-w-0 rounded-md border border-input bg-card px-3 text-foreground"
+          className="native-select"
           value={filters.status ?? ''}
           disabled={!!pending}
           onChange={event => {
@@ -108,24 +108,23 @@ export function RiderParcelListPage({ loadParcels, startDelivery, riderName }: P
             <Button type="button" variant="outline" onClick={() => setFilters({ ...filters })}>Retry loading</Button>
           </div>
         )}
-        {data?.total === 0 && <p className="text-muted-foreground">{filters.status ? 'No parcels match this status.' : 'You have no assigned parcels.'}</p>}
+        {data?.total === 0 && <p className="parcel-empty text-muted-foreground">{filters.status ? 'No parcels match this status.' : 'You have no assigned parcels.'}</p>}
         {data && data.total > 0 && data.items.length === 0 && <p className="text-muted-foreground">There are no parcels on this page.</p>}
         {!!data?.items.length && (
-          <ul aria-label="Assigned parcel records" className="divide-y divide-border rounded-lg border border-border bg-card px-4 text-card-foreground">
+          <ul aria-label="Assigned parcel records" className="record-list">
             {data.items.map(parcel => (
-              <li key={parcel.id} className="grid min-w-0 gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-                <div className="grid min-w-0 justify-items-start">
+              <li key={parcel.id} className="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                <div className="grid min-w-0 justify-items-start gap-1">
                   <ParcelStatusBadge status={parcel.currentStatus} />
                   <Link href={`/parcels/${parcel.id}`} className="inline-flex min-h-11 max-w-full items-center rounded-sm font-mono text-sm underline">
                     <span className="break-all">{parcel.trackingNumber}</span>
                   </Link>
-                  <p className="text-sm font-semibold [overflow-wrap:anywhere]">{parcel.recipientName ?? 'Recipient removed'}</p>
+                  <p className="font-semibold [overflow-wrap:anywhere]">{parcel.recipientName ?? 'Recipient removed'}</p>
                   {parcel.recipientAddress && <p className="text-sm text-muted-foreground [overflow-wrap:anywhere]">{parcel.recipientAddress}</p>}
                 </div>
                 {parcel.currentStatus === 'ASSIGNED' && (
                   <Button
                     type="button"
-                    size="sm"
                     disabled={!!pending}
                     onClick={event => void start(parcel, event.currentTarget)}
                   >
