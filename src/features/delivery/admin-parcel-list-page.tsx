@@ -217,7 +217,7 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
         {!!data?.items.length && <ul aria-label="Admin parcel records" className="divide-y divide-border border-y border-border">
           {data.items.map(parcel => {
             const attention = needsReassignment(parcel);
-            return <li key={parcel.id} className={cn('grid min-w-0 gap-4 py-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,.9fr)_auto] lg:items-center', attention && 'bg-accent px-3')}>
+            return <li key={parcel.id} className={cn('grid min-w-0 gap-4 py-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,.9fr)_11rem] lg:items-center', attention && '-mx-3 bg-accent px-3')}>
               <div className="grid min-w-0 justify-items-start gap-2">
                 <div className="flex flex-wrap items-center gap-2">
                   <ParcelStatusBadge status={parcel.currentStatus} />
@@ -232,7 +232,7 @@ export function AdminParcelListPage({ initialFilters, loadParcels, loadRiders, a
                   {parcel.assignedRider ? (parcel.assignedRider.isActive ? 'Active Rider' : 'Inactive Rider') : 'Choose an active Rider'}
                 </p>
               </div>
-              {unfinished.has(parcel.currentStatus) && <Button type="button" variant={attention ? 'default' : 'outline'} disabled={!activeRiders.length || pending} onClick={() => openAssignment(parcel)}>
+              {unfinished.has(parcel.currentStatus) && <Button type="button" className="lg:justify-self-end" variant={attention ? 'default' : 'outline'} disabled={!activeRiders.length || pending} onClick={() => openAssignment(parcel)}>
                 {parcel.assignedRider ? 'Reassign Rider' : 'Assign Rider'}<span className="sr-only"> for {parcel.trackingNumber}</span>
               </Button>}
             </li>;
