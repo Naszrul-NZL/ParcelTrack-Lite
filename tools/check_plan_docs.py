@@ -72,7 +72,7 @@ def warn(path: Path, line: int, msg: str) -> None:
 def md_files() -> list[Path]:
     files = sorted(DOCS.rglob("*.md"))
     files.append(ROOT / "README.md")
-    for name in ("AGENTS.md", "DESIGN.md"):
+    for name in ("DESIGN.md",):
         if (ROOT / name).exists():
             files.append(ROOT / name)
     files.extend((ROOT / "db" / "drafts").glob("*.md"))

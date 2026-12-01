@@ -23,3 +23,6 @@ infra/supabase/vendor/volumes/pooler/.env
 __pycache__/
 .vercel/
 supabase/.temp/
+
+# Local agent settings
+.claude/

@@ -40,7 +40,7 @@ Naszrul coordinates root layout, fonts, theme, shared controls and navigation. Z
 
 Keep module-specific layout in that feature's CSS module or local utility classes. Reserve `globals.css`, generated tokens and the root stylesheet for shared behavior. This keeps independent screen changes from colliding in the same global file.
 
-Use the [contributor starting point](execution-sequence.md#contributor-starting-point) and [handoff status](../implementation-status.md#foundation-handoff-status) for service/migration dependencies. M2's H34 detail-slot contract and M3's H35 implementations remain their planned handoffs; this visual component does not redefine them. Database revisions still merge in order 0005 → 0006 → 0007.
+Use the [contributor starting point](execution-sequence.md#contributor-starting-point) for service/migration dependencies. M2's H34 detail-slot contract and M3's H35 implementations remain their planned handoffs; this visual component does not redefine them. Database revisions still merge in order 0005 → 0006 → 0007.
 
 ## Verification before sharing
 

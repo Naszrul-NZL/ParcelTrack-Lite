@@ -1,6 +1,6 @@
 # M2 PH1: Foundation and shared contracts
 
-Owner: Zikri (Zikri809). Phase PH1 of [phase framework](../../../shared/phase-framework.md). Status: In progress locally, 13 November 2026; foundation code/tests exist, remaining cases and review/CI pending. See [actual evidence](../../../implementation-status.md). T01 and T02 are the first items on the critical path for the whole group because Naszrul's migration 0002 and Syauqi's function drafts depend on them.
+Owner: Zikri (Zikri809). Phase PH1 of [phase framework](../../../shared/phase-framework.md). Status: In progress locally, 13 November 2026; foundation code/tests exist, remaining cases and review/CI pending. See actual evidence. T01 and T02 are the first items on the critical path for the whole group because Naszrul's migration 0002 and Syauqi's function drafts depend on them.
 
 ## 1 Objective
 

@@ -15,7 +15,6 @@
     "test": "vitest run --project unit --project component",
     "test:integration": "vitest run --project integration",
     "test:e2e": "playwright test",
-    "test:spike": "tsx --conditions=react-server scripts/image-spike.ts",
     "fixtures:files": "tsx scripts/file-fixtures.ts",
     "security:local": "node scripts/check-local-secrets.mjs --built",
     "security:scan": "node scripts/gitleaks.mjs scan",

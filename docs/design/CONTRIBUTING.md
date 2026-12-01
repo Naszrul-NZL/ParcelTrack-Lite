@@ -4,7 +4,7 @@ The shared visual guide is [DESIGN.md](../../DESIGN.md). Airway is implemented o
 
 ## Start here
 
-1. Read the root design guide and your module's current plan and implementation status.
+1. Read the root design guide and your module's current plan.
 2. Open [airway-reference.html](airway-reference.html) directly in a browser. Switch themes, select the three sample parcels and open the sample manifest. This is a visual reference using synthetic records, not production data.
 3. Inspect existing shared components before adding a new one. Follow the [stock shadcn policy](../ui-components.md).
 4. Reuse the [shared tokens](airway.tokens.json), fonts and component treatments. Implement through shared primitives rather than independent per-page palettes.
@@ -39,37 +39,6 @@ The shared foundation implements the theme, shell, status mapping, docket and fi
 | Arrival estimates, maps or notifications | Future product decisions | Owning module plus shared contract review | Add only after a real data source, behavior and permissions are defined; none are implied by the Airway experiment |
 
 The authoritative permission and response definitions remain in [system-contract.md](../shared/system-contract.md). This table assigns design handoffs, not a new phase schedule or API surface.
-
-## Project-level skills
-
-The repository includes these skills under [`.agents/skills/`](../../.agents/skills):
-
-| Skill | When it helps |
-| --- | --- |
-| `parceltrack-airway` | Apply the approved design and route to the relevant local guidance |
-| `antislop` | Purpose, identity and evidence checks during UI work |
-| `antislop-ui` | Visual hierarchy, typography, color and component treatment |
-| `antislop-human` | Contrast, focus, keyboard and understandable state behavior |
-| `antislop-layoutmobile` | Reflow, overflow, touch targets and phone layouts |
-| `ui-ux-pro-max` | Searchable component, interaction, typography and accessibility guidance |
-
-These are repository files, not links to a contributor's home directory. Pull the shared baseline to receive the same snapshots. No private-machine setup or global preference file is part of the installation. [Official OpenAI documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) describes repository discovery under `.agents/skills`.
-
-For Codex, open a new chat in this project after pulling the change; if skills do not appear, restart the app. With another coding assistant, point it to [AGENTS.md](../../AGENTS.md) and the skill paths; discovery conventions may differ.
-
-The repository default is **antislop during**, meaning apply the design checks while working. This does not change any contributor's personal preference files. The installation is complete, so there is no per-contributor installer wizard.
-
-From the repository root, use the bundled helpers as needed:
-
-```text
-python .agents/skills/ui-ux-pro-max/scripts/search.py "keyboard focus modal" --domain ux
-python .agents/skills/ui-ux-pro-max/scripts/search.py "forms validation focus" --stack shadcn
-python .agents/skills/antislop-human/contrast-check.py "#FFFFFF" "#39358C"
-```
-
-Python 3 is needed only for these helpers. On systems without `python`, try `python3` or `py -3`. Searches are supporting evidence; a generic result does not approve a new palette or overwrite Airway.
-
-See [skill provenance](skill-provenance.md) before replacing a vendored snapshot. Skill updates are intentional source changes, not an automatic network install during a frontend task.
 
 ## Review checklist for a module change
 

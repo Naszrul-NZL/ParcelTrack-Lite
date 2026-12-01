@@ -1,6 +1,6 @@
 # Dependency matrix, handoffs and temporary substitutes
 
-Status: reviewable plan. Task IDs refer to the [module phase files](../modules); test IDs refer to cases in those files and to [integration scenarios](integration-tests.md). Delivery status is recorded in the [foundation handoff status](../implementation-status.md#foundation-handoff-status); a planned handoff is not automatically accepted because related code exists.
+Status: reviewable plan. Task IDs refer to the [module phase files](../modules); test IDs refer to cases in those files and to [integration scenarios](integration-tests.md). A planned handoff is not automatically accepted because related code exists.
 
 Reading rule: a handoff `Hnn` is "delivered" when the producer's task is merged **and** the proving test passes **and** at least one consumer confirms in the PR that they used it from their own branch. A consumer may start earlier using the listed temporary substitute.
 

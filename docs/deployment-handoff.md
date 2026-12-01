@@ -30,7 +30,7 @@ Rules:
 - [ ] `admin` assigns it to `rider.a`; `rider.a` starts delivery and completes it with a photo.
 - [ ] An anonymous visitor tracks the parcel on `/track` and sees status and time only.
 - [ ] 31 rapid lookups from one device give 429, which shows the Vercel client address is used.
-- [ ] Record the URL, date and commit in `docs/implementation-status.md`, and fill in S-02 and S-03 in `docs/security-tests.md`.
+- [ ] Record the URL, date and commit, and fill in S-02 and S-03 in `docs/security-tests.md`.
 
 ## Known limits that are fine for the demo
 

@@ -4,7 +4,7 @@ The shared infrastructure below is implemented locally and tested. Module owners
 
 | Planned work | Available implementation | Remaining boundary |
 | --- | --- | --- |
-| H04 / M1-PH1-T08 and M1-PH2-T08 shared authorization | `src/server/core/authorized.ts`: `principalUow` and `createPrincipalUow`; session resolution in `src/server/modules/auth/session-context.ts`; CSRF check in `csrf.ts` | Real session creation, renewal, login/logout and CSRF bootstrap are implemented in `sessions.ts` and `service.ts` (H20, merged in PR #17 and exercised by the [M2 consumer](../evidence/m2-ph2-seller-slice.md)). Business functions still acquire/recheck actor and parcel locks |
+| H04 / M1-PH1-T08 and M1-PH2-T08 shared authorization | `src/server/core/authorized.ts`: `principalUow` and `createPrincipalUow`; session resolution in `src/server/modules/auth/session-context.ts`; CSRF check in `csrf.ts` | Real session creation, renewal, login/logout and CSRF bootstrap are implemented in `sessions.ts` and `service.ts` (H20, merged in PR #17 and exercised by the M2 consumer). Business functions still acquire/recheck actor and parcel locks |
 | H05 / shared safe responses | `src/server/core/handler.ts`: `apiHandler` | Endpoint owns body caps, input validation, safe DTO conversion and its business error/response tests |
 | H10 / M3-PH1-T01 isolation | `tests/harness/isolated-database.ts`: migrated template, per-case clones, checked runtime pools, private temporary directories, tracked Storage keys, deterministic clock and fixture sessions | Legacy low-level probes still use their existing scratch/rollback patterns. M2 used H10 and H20 in its parcel integration and browser suites. Remaining journeys and controlled failpoints stay in their owning phases |
 | H08/H12 / CT-01 and CT-02 contract checks | `src/shared/api-contract.ts`, `scripts/contract-inventory.ts`, `npm run contract:check` | Route/method/owner and import-boundary coverage is implemented. Complete endpoint-specific payload/status/error conformance remains required with each real route |
@@ -34,7 +34,7 @@ export const GET = apiHandler(async (request, { requestId },
 
 Use `{roles: ['SELLER']}`, `{roles: ['RIDER']}` or `{roles: ['ADMIN']}` for role-specific endpoints. The empty options above permit the three authenticated roles; the detail service and RLS still enforce ownership/assignment. Never serialize `AuthContext`, a raw database row, a session token or an internal hash as a DTO.
 
-M1's auth endpoints have their own anonymous/session lifecycle rules. The generic business wrapper denies must-change accounts; the allowlisted account endpoints may explicitly use `requireAuthenticated(request, {allowPasswordChange: true})`. Public tracking A13 is anonymous and token-CSRF-exempt, so it uses its own origin/limiter boundary rather than `principalUow`.
+M1's auth endpoints have their own anonymous/session lifecycle rules. The generic business wrapper denies must-change accounts. The allowlisted account endpoints use their own password-change handling. Public tracking A13 is anonymous and token-CSRF-exempt, so it uses its own origin/limiter boundary rather than `principalUow`.
 
 `createPrincipalUow(pool, settings)` binds the same behavior to an explicitly supplied restricted pool in tests. It accepts no injected principal, test header or request flag. Production entry points use `principalUow` with application settings. Session issuance/touch remains M1 work; this helper does not refresh or create a session.
 

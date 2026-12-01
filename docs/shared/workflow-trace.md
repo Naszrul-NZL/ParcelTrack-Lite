@@ -1,6 +1,6 @@
 # Whole-project workflow trace
 
-Each end-to-end workflow is traced through the phase plans. "First partial" is the earliest phase in which part of the workflow works; "complete and tested" is the phase at which the workflow works completely and its tests (including failure and race cases) pass locally; "on the chosen cloud host" is where it is verified on the live stack. This is a coverage plan; [implementation status](../implementation-status.md) records available code and evidence. See [integration scenarios](integration-tests.md) for the exact tests.
+Each end-to-end workflow is traced through the phase plans. "First partial" is the earliest phase in which part of the workflow works; "complete and tested" is the phase at which the workflow works completely and its tests (including failure and race cases) pass locally; "on the chosen cloud host" is where it is verified on the live stack. This is a coverage plan. See [integration scenarios](integration-tests.md) for the exact tests.
 
 ## Summary
 

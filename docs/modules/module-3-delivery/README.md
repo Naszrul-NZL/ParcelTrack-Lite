@@ -1,6 +1,6 @@
 # Module 3 Delivery Update and Admin Dashboard
 
-Owner: Syauqi, GitHub Qee110. Deliver backend delivery operations, the shared test harness, private proof storage, backup/restore coordination and React delivery/Admin screens. This plan covers the complete project lifecycle. Phase 1 foundation code and local tests now exist; see [actual progress and open gates](../../implementation-status.md). Later workflows remain planned and owner reviews are pending.
+Owner: Syauqi, GitHub Qee110. Deliver backend delivery operations, the shared test harness, private proof storage, backup/restore coordination and React delivery/Admin screens. This plan covers the complete project lifecycle. Phase 1 foundation code and local tests now exist; see actual progress and open gates. Later workflows remain planned and owner reviews are pending.
 
 Use the [stock shadcn component policy](../../ui-components.md) and [current design](../../design/current-design.md) for every module screen.
 
