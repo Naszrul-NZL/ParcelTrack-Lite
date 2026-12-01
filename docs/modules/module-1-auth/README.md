@@ -1,6 +1,6 @@
 # Module 1 Login and User Management
 
-Owner: Naszrul, GitHub Naszrul-NZL. Deliver the Next.js Route Handlers auth module and React auth feature. This folder is the module's complete phased plan, covering the complete project lifecycle. Phase 1 foundation code and local tests now exist; see [actual progress and open gates](../../implementation-status.md). Later workflows remain planned and owner reviews are pending.
+Owner: Naszrul, GitHub Naszrul-NZL. Deliver the Next.js Route Handlers auth module and React auth feature. This folder is the module's complete phased plan, covering the complete project lifecycle. Phase 1 foundation code and local tests now exist; see actual progress and open gates. Later workflows remain planned and owner reviews are pending.
 
 Use the [stock shadcn component policy](../../ui-components.md) and [current design](../../design/current-design.md) for every module screen.
 

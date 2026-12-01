@@ -5,7 +5,6 @@ import { getSettings } from './settings';
 import { BACKUP_LOCK_KEY } from '@/shared/constants';
 export interface ActorContext { userId: string; sessionVersion: number }
 export interface TransactionOptions { actor?: ActorContext; write?: boolean }
-export interface PgConnection { query: PoolClient['query']; release: PoolClient['release'] }
 export interface TransactionPool { connect(): Promise<PoolClient> }
 export class CommitUncertainError extends AppError {
   readonly commitUncertain = true;

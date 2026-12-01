@@ -1,6 +1,6 @@
 # M1 PH1: Foundation and shared contracts
 
-Owner: Naszrul (Naszrul-NZL). Phase PH1 of [phase framework](../../../shared/phase-framework.md). Status: In progress locally, 13 November 2026; foundation code/tests exist, remaining cases and review/CI pending. See [actual evidence](../../../implementation-status.md).
+Owner: Naszrul (Naszrul-NZL). Phase PH1 of [phase framework](../../../shared/phase-framework.md). Status: In progress locally, 13 November 2026; foundation code/tests exist, remaining cases and review/CI pending. See actual evidence.
 
 ## 1 Objective
 
@@ -9,7 +9,7 @@ A clean checkout builds one full-stack Next.js application and starts the full l
 ## 2 Entry criteria
 
 - Reviewed Next.js/local-Supabase plan and contract; no cloud account needed.
-- Root Next.js and Supabase foundation exists; validate remaining work against the implementation-status record.
+- Root Next.js and Supabase foundation exists.
 - One application tree and npm lockfile agreed; preserve the full upstream Supabase Docker setup and vendor schemas.
 
 ## 3 Dependencies
@@ -80,7 +80,7 @@ H01 (Next.js/full Supabase skeleton, to all), H03 (migration 0002 and `lock_acti
 
 ### Current CI and acceptance evidence
 
-The [15 November completion evidence](../../../evidence/m1-ph1-ci.md) tracks issue #5/PR #15, named PH1 checks, tree/history/merge scanning, both actual intentionally failing remote canary branches, independent fresh-checkout setup and producer/consumer execution. One subagent critique found merge-history and random-fixture issues, both fixed and rechecked. The user explicitly waived separate owner reviews for issue #5/PR #15 on 15 November; that narrow exception replaces the T12 review hold for this issue without inventing teammate approvals. Current PR checks supply final-head verification. Wider G1 requirements and unrelated module handoffs remain open.
+The 15 November completion evidence tracks issue #5/PR #15, named PH1 checks, tree/history/merge scanning, both actual intentionally failing remote canary branches, independent fresh-checkout setup and producer/consumer execution. One subagent critique found merge-history and random-fixture issues, both fixed and rechecked. The user explicitly waived separate owner reviews for issue #5/PR #15 on 15 November; that narrow exception replaces the T12 review hold for this issue without inventing teammate approvals. Current PR checks supply final-head verification. Wider G1 requirements and unrelated module handoffs remain open.
 
 ## 9 Exit criteria
 

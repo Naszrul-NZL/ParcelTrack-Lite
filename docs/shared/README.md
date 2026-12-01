@@ -1,6 +1,6 @@
 # Shared architecture, contracts and gates
 
-This folder holds the cross-module material: the single architecture, the authoritative contract, phase and gate definitions, handoffs, integration tests and operations plans. Module-specific plans live in [docs/modules](../modules). The Next.js/Supabase foundation and stock shadcn previews exist; [implementation status](../implementation-status.md) separates available behavior from planned workflows.
+This folder holds the cross-module material: the single architecture, the authoritative contract, phase and gate definitions, handoffs, integration tests and operations plans. Module-specific plans live in [docs/modules](../modules). The Next.js/Supabase foundation and stock shadcn previews exist.
 
 ## One authoritative home for each topic
 

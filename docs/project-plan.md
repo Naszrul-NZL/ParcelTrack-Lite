@@ -1,6 +1,6 @@
 # ParcelTrack Lite complete project plan
 
-Planning baseline updated 13 November 2026: one full-stack Next.js/TypeScript application, PostgreSQL and private Storage in the full self-hosted Supabase Docker stack, local first. Foundation code, the agreed ERD schema and stock shadcn previews exist; [implementation status](implementation-status.md) records actual results. Business workflows and group gates remain open. Cloud execution follows local acceptance.
+Planning baseline updated 13 November 2026: one full-stack Next.js/TypeScript application, PostgreSQL and private Storage in the full self-hosted Supabase Docker stack, local first. Foundation code, the agreed ERD schema and stock shadcn previews exist. Business workflows and group gates remain open. Cloud execution follows local acceptance.
 
 ## Plans by owner
 
@@ -12,7 +12,7 @@ Planning baseline updated 13 November 2026: one full-stack Next.js/TypeScript ap
 
 Each owner delivers their module's backend, React screens, migrations, security tests and demonstration. The group delivers one integrated application, not three applications. Each module folder contains one detailed Markdown file per phase (PH1 to PH6) with tasks, dependencies, deliverables, tests and exit criteria.
 
-Start here: [shared architecture and index](shared/README.md), [phase framework and group gates](shared/phase-framework.md), [dependency matrix](shared/dependency-matrix.md), [first execution sequence](shared/execution-sequence.md). The [shared system contract](shared/system-contract.md) is authoritative for API paths, payloads, status values, permissions and transaction rules. The [integration and deployment plan](shared/integration-and-deployment.md) defines deployment, backup and incident operations. [Initial ERD](database-design.md) and the [security test worksheet](security-tests.md) support these plans. The [testing strategy](shared/testing-strategy.md), [integration scenarios](shared/integration-tests.md), [workflow trace](shared/workflow-trace.md) and [traceability](shared/traceability.md) define and map the evidence. The [decision register](shared/decision-register.md) separates source requirements, confirmed decisions, proposals and external dependencies. [Independent review resolutions](review-resolutions.md) record gaps found and addressed before implementation.
+Start here: [shared architecture and index](shared/README.md), [phase framework and group gates](shared/phase-framework.md), [dependency matrix](shared/dependency-matrix.md), [first execution sequence](shared/execution-sequence.md). The [shared system contract](shared/system-contract.md) is authoritative for API paths, payloads, status values, permissions and transaction rules. The [integration and deployment plan](shared/integration-and-deployment.md) defines deployment, backup and incident operations. [Initial ERD](database-design.md) and the [security test worksheet](security-tests.md) support these plans. The [testing strategy](shared/testing-strategy.md), [integration scenarios](shared/integration-tests.md), [workflow trace](shared/workflow-trace.md) and [traceability](shared/traceability.md) define and map the evidence. The [decision register](shared/decision-register.md) separates source requirements, confirmed decisions, proposals and external dependencies.
 
 ## Product boundary
 
@@ -86,4 +86,4 @@ Proof read access, Failed-parcel retention, operational limits and reassignment 
 | Rubric deployment/integration | PH5 and gate G5 |
 | Rubric security controls, testing and demonstration | Per-module acceptance, evidence worksheet, PH4 and PH6, [traceability sections B and C](shared/traceability.md#b-rubric-criteria) |
 
-The unchanged [case study, rubric and briefing](requirements/README.md) are retained under `docs/requirements/`. They define final scope; the [traceability](shared/traceability.md) maps required behavior to tasks and tests.
+They define final scope; the [traceability](shared/traceability.md) maps required behavior to tasks and tests.

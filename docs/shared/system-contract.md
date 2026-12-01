@@ -26,7 +26,7 @@ infra/                       runner, private backup and later cloud configuratio
 docs/modules/                module ownership and phased implementation plans
 ```
 
-The tree defines the code boundaries; [implementation status](../implementation-status.md) identifies which parts currently exist. Server Components call the same authorized server services directly, without an HTTP request back to their own app. Client Components use same-origin `/api/v1` Route Handlers. Keep business mutations in these handlers initially; adding a Server Action later requires the same authentication, CSRF/origin, validation, throttling, audit and transaction checks. Layout redirects and Next.js proxy/middleware are navigation aids, never the only authorization boundary.
+The tree defines the code boundaries. Server Components call the same authorized server services directly, without an HTTP request back to their own app. Client Components use same-origin `/api/v1` Route Handlers. Keep business mutations in these handlers initially; adding a Server Action later requires the same authentication, CSRF/origin, validation, throttling, audit and transaction checks. Layout redirects and Next.js proxy/middleware are navigation aids, never the only authorization boundary.
 
 Use `pg` with parameterized queries and a single checked-out client per transaction. Use node-pg-migrate for versioned SQL, Zod strict objects for runtime validation, Argon2id for password hashes and Sharp for image decoding/re-encoding. Lock supported Node.js, Next.js, Supabase image and library versions during PH1. No separate Python API, separate Vite production frontend, Edge Function business backend or HTTP integration between independent application stacks is planned.
 
@@ -191,7 +191,7 @@ Local development runs Next.js on `http://localhost:3000` and connects server-si
 
 ## Contract v3 amendments
 
-These close gaps found while turning the plans into phases and by the independent reviews ([review resolutions](../review-resolutions.md), REV-14 onwards). Decision classes are in the [decision register](decision-register.md). Where an amendment conflicts with earlier text in this file, the amendment wins and the earlier text is corrected in the same PR.
+These close gaps found while turning the plans into phases and by the independent reviews. Decision classes are in the [decision register](decision-register.md). Where an amendment conflicts with earlier text in this file, the amendment wins and the earlier text is corrected in the same PR.
 
 ### Migration order and database roles
 

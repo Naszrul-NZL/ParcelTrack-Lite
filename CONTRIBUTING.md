@@ -1,6 +1,6 @@
 # Contributing to ParcelTrack Lite
 
-Each module owner implements their module's UI, server logic, migrations and tests on a branch, then opens a pull request (PR) targeting `main`. Use the [execution sequence](docs/shared/execution-sequence.md#contributor-starting-point) to choose a bounded task and the [implementation status](docs/implementation-status.md#foundation-handoff-status) to see what already exists.
+Each module owner implements their module's UI, server logic, migrations and tests on a branch, then opens a pull request (PR) targeting `main`. Use the [execution sequence](docs/shared/execution-sequence.md#contributor-starting-point) to choose a bounded task.
 
 ## Merge the shared baseline first
 

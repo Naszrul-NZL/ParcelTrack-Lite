@@ -1,6 +1,6 @@
 # Phase framework, milestone matrix and group gates
 
-Status: foundation code and local suites exist as of 13 November 2026; see [actual evidence](../implementation-status.md). No group gate is signed off. Remaining foundation checks, team reviews and remote CI are pending.
+Status: foundation code and local suites exist as of 13 November 2026. No group gate is signed off. Remaining foundation checks, team reviews and remote CI are pending.
 
 Every module plan uses the six phases below with identical identifiers: `PH1` to `PH6`. Phase files live at `docs/modules/<module>/phases/PH<n>-<name>.md`. This framework replaces the earlier `P0`-`P5` stage labels, which collided with the case-study policies P1-P5 (for example "P3" meant both "security stage" and "personal data policy"). Policy references keep `P1`-`P5`; delivery stages are only `PH1`-`PH6`.
 

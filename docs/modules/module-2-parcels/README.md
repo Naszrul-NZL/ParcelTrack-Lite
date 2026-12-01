@@ -1,6 +1,6 @@
 # Module 2 Parcel Registration and Public Tracking
 
-Owner: Zikri, GitHub Zikri809. Deliver backend parcel functionality, the shared database/RLS foundation and the React parcel/tracking feature. This plan covers the complete project lifecycle. Phase 1 foundation code and local tests now exist; see [actual progress and open gates](../../implementation-status.md). Later workflows remain planned and owner reviews are pending.
+Owner: Zikri, GitHub Zikri809. Deliver backend parcel functionality, the shared database/RLS foundation and the React parcel/tracking feature. This plan covers the complete project lifecycle. Phase 1 foundation code and local tests now exist; see actual progress and open gates. Later workflows remain planned and owner reviews are pending.
 
 Use the [stock shadcn component policy](../../ui-components.md) and [current design](../../design/current-design.md) for every module screen.
 

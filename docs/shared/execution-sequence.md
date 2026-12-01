@@ -1,6 +1,6 @@
 # Execution sequence
 
-The root app, local infrastructure and migrations through `0004_integrated_erd` exist. See [implementation status](../implementation-status.md) for tested behavior and remaining foundation checks. This sequence orders the remaining work; it does not claim that the planned APIs are implemented.
+The root app, local infrastructure and migrations through `0004_integrated_erd` exist. This sequence orders the remaining work; it does not claim that the planned APIs are implemented.
 
 ## Foundation verification
 
@@ -8,7 +8,7 @@ Complete outstanding PH1 checks and reviews against the existing code. Naszrul o
 
 ## Contributor starting point
 
-Module ownership is already assigned. Start from the same committed baseline, read your module README and PH1/PH2 tasks, and use the [foundation handoff status](../implementation-status.md#foundation-handoff-status) to distinguish existing code from outstanding acceptance. Do not recreate foundation services because their phase tasks are still open.
+Module ownership is already assigned. Start from the same committed baseline, read your module README and PH1/PH2 tasks. Do not recreate foundation services because their phase tasks are still open.
 
 | Owner | First review and remaining foundation work | Next bounded implementation |
 | --- | --- | --- |

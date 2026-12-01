@@ -13,6 +13,3 @@ export function canAssign(actor:{role:Role;active:boolean}, target:{role:Role;ac
   if (!target.active || target.role !== 'RIDER') return {allowed:false,code:'INVALID_ASSIGNEE'};
   return status === 'DELIVERED' || status === 'FAILED' ? {allowed:false,code:'INVALID_TRANSITION'} : {allowed:true};
 }
-export function requiredNextActions(status: ParcelStatus) {
-  return status === 'REGISTERED' ? ['ASSIGN'] : status === 'ASSIGNED' ? ['START_DELIVERY'] : status === 'OUT_FOR_DELIVERY' ? ['DELIVER_WITH_PROOF','FAIL_WITH_PROOF'] : [];
-}

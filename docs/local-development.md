@@ -1,6 +1,6 @@
 # Local Next.js and full Supabase Docker
 
-Updated 13 November 2026. These commands run the root Next.js application and full local Supabase stack. See [implemented work and open gates](implementation-status.md).
+Updated 13 November 2026. These commands run the root Next.js application and full local Supabase stack.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ After migrations, `npm run db:fixtures` explicitly seeds seven synthetic account
 
 ## Tests
 
-`npm run check` runs type checking, lint, unit/component tests, SQL hardening lint and shared-schema/OpenAPI drift checks. After a build, `npm run security:local` checks generated local credential values against Git-visible files and browser assets. `npm run security:scan` adds pinned Gitleaks checks for Git-visible files and full history; `npm run security:controls` proves detection with nonfunctional canaries in disposable repositories. These commands download a checksum-verified release to ignored `.local/tools/` and support Windows x64 and Linux x64 with Git and `tar` installed. A shallow clone must fetch full history first. Raw scanner reports are discarded, and canaries never enter the project history. See the [CI evidence](evidence/m1-ph1-ci.md) for exact inert exceptions and remaining owner acceptance. `npm audit --audit-level=high` checks dependencies. The snapshot lists only the implemented health route; domain endpoints will be added with their implementations.
+`npm run check` runs type checking, lint, unit/component tests, SQL hardening lint and shared-schema/OpenAPI drift checks. After a build, `npm run security:local` checks generated local credential values against Git-visible files and browser assets. `npm run security:scan` adds pinned Gitleaks checks for Git-visible files and full history; `npm run security:controls` proves detection with nonfunctional canaries in disposable repositories. These commands download a checksum-verified release to ignored `.local/tools/` and support Windows x64 and Linux x64 with Git and `tar` installed. A shallow clone must fetch full history first. Raw scanner reports are discarded, and canaries never enter the project history. See the CI evidence for exact inert exceptions and remaining owner acceptance. `npm audit --audit-level=high` checks dependencies. The snapshot lists only the implemented health route; domain endpoints will be added with their implementations.
 
 Prepare a separate full test stack:
 
@@ -71,7 +71,6 @@ npm run db:verify
 npm run storage:init
 npm run test:integration
 npm run fixtures:files
-npm run test:spike
 ```
 
 Test configuration is `.env.test.local` and `.local/test/`; test and development use separate credentials, ports and volumes. Integration tests assert real restricted roles; no HTTP header supplies a test identity. New service suites use the [isolated database/Storage harness](shared/backend-foundation.md#isolated-test-cases): each case clones a migrated template and cleans its own sessions, files and objects. Older low-level probes retain rollback/scratch isolation and the suite-wide parallel setting remains off. Complete real HTTP authentication journeys and H20 `login_as` remain open work.

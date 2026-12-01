@@ -35,6 +35,6 @@ None adopted. Maps are a possible future gap because stock shadcn has no map com
 
 Check types, lint and the production build after changing components. Exercise the affected interactions in a browser, including keyboard operation, focus, errors, pending states and phone layouts. Component styling must retain the existing contrast and touch-target requirements.
 
-The initial adoption passed 301 unit/component tests and 12 production-browser checks, plus type checking, lint, production build and documentation checks. Verification and visual decisions are recorded in the [UI review](ui-preview-review.md).
+The initial adoption passed 301 unit/component tests and 12 production-browser checks, plus type checking, lint, production build and documentation checks.
 
 References: [official component catalog](https://ui.shadcn.com/docs/components), [Next.js setup](https://ui.shadcn.com/docs/installation/next), and [community registry directory](https://ui.shadcn.com/docs/directory).

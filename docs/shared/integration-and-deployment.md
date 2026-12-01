@@ -1,6 +1,6 @@
 # Integration release and deployment operations plan
 
-Baseline updated 13 November 2026: **local first, one full-stack Next.js application and the full self-hosted Supabase Docker stack**. The root app and local foundation exist; [implementation status](../implementation-status.md) records verified behavior. Cloud resources and release gates remain pending. Use the [local runbook](../local-development.md), [system contract](system-contract.md) and [testing strategy](testing-strategy.md).
+Baseline updated 13 November 2026: **local first, one full-stack Next.js application and the full self-hosted Supabase Docker stack**. The root app and local foundation exist. Cloud resources and release gates remain pending. Use the [local runbook](../local-development.md), [system contract](system-contract.md) and [testing strategy](testing-strategy.md).
 
 ## Shared foundation and handoff order
 

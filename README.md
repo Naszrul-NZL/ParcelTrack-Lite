@@ -6,11 +6,9 @@ Secure parcel tracking coursework for STTCK3033, based on the RapidExpress case 
 
 - [Contribution procedure: branches, reviews and merging](CONTRIBUTING.md)
 - [Local setup and verification](docs/local-development.md)
-- [Current implementation and remaining work](docs/implementation-status.md)
 - [Complete project plan](docs/project-plan.md)
 - [Agreed database design and ERD](docs/database-design.md)
 - [UI component policy: stock shadcn first](docs/ui-components.md) and [approved Airway design guide](DESIGN.md)
-- [Original source requirements](docs/requirements/README.md)
 
 The local foundation, migrations through `0004_integrated_erd`, shared services and public UI previews exist. Only the health API is connected; authentication and the parcel/delivery workflows remain to be implemented. No group acceptance gate or cloud deployment is claimed. The lecturer has approved the chosen tech stack, as confirmed by the project owner on 13 November 2026.
 
@@ -24,7 +22,7 @@ The local foundation, migrations through `0004_integrated_erd`, shared services 
 
 Each owner builds their module's UI, server logic and tests. Database design, layout and integration are shared responsibilities. The six phases cover foundation, initial working slices, complete functionality, hardening, cloud operations and final acceptance.
 
-Owners are already assigned. Begin with the [contributor starting point](docs/shared/execution-sequence.md#contributor-starting-point) and [foundation handoff status](docs/implementation-status.md#foundation-handoff-status) before picking a task; existing foundation code still needs team acceptance and should not be rebuilt.
+Owners are already assigned. Begin with the [contributor starting point](docs/shared/execution-sequence.md#contributor-starting-point) before picking a task; existing foundation code still needs team acceptance and should not be rebuilt.
 
 The [implemented frontend foundation](docs/shared/frontend-foundation.md) provides Airway light/dark themes, local fonts, shared shadcn controls, status presentation, the parcel docket and field feedback. Module owners can compose these without independently changing the global theme or shell.
 
@@ -38,6 +36,6 @@ The [shared backend/test foundation](docs/shared/backend-foundation.md) provides
 - [Testing strategy](docs/shared/testing-strategy.md), [integration scenarios](docs/shared/integration-tests.md) and [security worksheet](docs/security-tests.md)
 - [Workflow trace](docs/shared/workflow-trace.md) and [requirement traceability](docs/shared/traceability.md)
 - [Deployment and recovery](docs/shared/integration-and-deployment.md)
-- [Decisions and external dependencies](docs/shared/decision-register.md), [review resolutions](docs/review-resolutions.md)
+- [Decisions and external dependencies](docs/shared/decision-register.md)
 
 Run `python tools/check_plan_docs.py` to validate documentation links, identifiers, handoffs and generated test indexes. Application checks and database/browser verification commands are in the local runbook. Private configuration, local infrastructure volumes, build caches and test evidence are ignored by Git.
